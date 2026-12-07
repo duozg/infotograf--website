@@ -15,6 +15,8 @@
     { "source": "/donate",     "destination": "/donate.html" },
     { "source": "/verified",      "destination": "/verified.html" },
     { "source": "/child-safety", "destination": "/child-safety.html" },
+    { "source": "/delete-account", "destination": "/delete-account.html" },
+    { "source": "/account-deletion", "destination": "/delete-account.html" },
     { "source": "/(.*)",       "destination": "/index.html" }
   ],
   "headers": [
