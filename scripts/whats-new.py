@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Builds whats-new.html from the app's release notes (noiscut/releases/<version>.md), newest first.
+
+Run when a version's notes change:  python3 scripts/whats-new.py ../noiscut/releases
+Notes marked "(in progress)" are shown as "Coming soon". The page uses safety.html's head, nav and footer.
+"""
+import glob, html, os, re, sys
+
+src = sys.argv[1] if len(sys.argv) > 1 else "../noiscut/releases"
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(here)
+
+def inline(text):
+    t = html.escape(text, quote=False)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+    return t.replace("→", "&rarr;")
+
+def version_key(path):
+    return [int(x) for x in re.findall(r"\d+", os.path.basename(path))]
+
+def render(md):
+    out, in_list = [], False
+    for line in md.splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+            soon = "(in progress)" in title
+            title = title.replace("(in progress)", "").strip()
+            out.append(f'    <h2>{inline(title)}{" <small>&middot; coming soon</small>" if soon else ""}</h2>')
+        elif line.startswith("## "):
+            if in_list: out.append("    </ul>"); in_list = False
+            out.append(f"    <h3>{inline(line[3:].strip())}</h3>")
+        elif line.startswith("- "):
+            if not in_list: out.append("    <ul>"); in_list = True
+            out.append(f"      <li>{inline(line[2:].strip())}</li>")
+        elif line.strip() and in_list and line.startswith("  "):
+            out[-1] = out[-1][:-5] + " " + inline(line.strip()) + "</li>"
+    if in_list: out.append("    </ul>")
+    return "\n".join(out)
+
+files = sorted(glob.glob(os.path.join(src, "*.md")), key=version_key, reverse=True)
+if not files: sys.exit(f"No release notes in {src}")
+template = open(os.path.join(root, "safety.html")).read()
+head = template[:template.index("  <!-- Page Header -->")]
+foot = template[template.index("  <!-- Footer -->"):]
+head = head.replace("<title>Safety — Infotograf</title>", "<title>What&rsquo;s new — Infotograf</title>")
+head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="What changed in each version of Infotograf.">', head)
+head = head.replace('<a href="/safety" class="nav-link-active">', '<a href="/safety">').replace('<a href="/whats-new">', '<a href="/whats-new" class="nav-link-active">')
+body = "\n\n".join(render(open(f).read()) for f in files)
+page = head + f'''  <!-- Page Header -->
+  <div class="content-page-header">
+    <h1>What&rsquo;s new</h1>
+    <p class="last-updated">Every version of Infotograf, newest first.</p>
+  </div>
+
+  <!-- Content -->
+  <div class="content-body">
+
+{body}
+
+  </div>
+
+''' + foot
+open(os.path.join(root, "whats-new.html"), "w").write(page)
+print(f"whats-new.html: {len(files)} versions")
