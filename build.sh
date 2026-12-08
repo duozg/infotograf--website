@@ -7,7 +7,7 @@ mkdir -p _out
 
 echo "==> Copying static marketing pages (privacy, terms, support, guidelines)"
 cp -r css images js .well-known _out/
-for f in about.html safety.html whats-new.html privacy.html terms.html support.html guidelines.html fediverse.html donate.html verified.html child-safety.html delete-account.html robots.txt sitemap.xml; do
+for f in about.html guides.html safety.html whats-new.html privacy.html terms.html support.html guidelines.html fediverse.html donate.html verified.html child-safety.html delete-account.html robots.txt sitemap.xml; do
   [ -f "$f" ] && cp "$f" _out/
 done
 

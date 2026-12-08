@@ -60,6 +60,10 @@
       "destination": "/delete-account.html"
     },
     {
+      "source": "/guides",
+      "destination": "/guides.html"
+    },
+    {
       "source": "/safety",
       "destination": "/safety.html"
     },

@@ -552,3 +552,56 @@
 [data-theme="dark"] .about-feature-list li::before {
   color: var(--text-link-dark);
 }
+
+
+/* ─── Showcase (direction B): three phones in the hero, the "Also in" list ─── */
+
+.about-hero-phones {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.about-hero-phones .about-phone-frame--small { width: 190px; }
+.about-hero-phones .about-hero-phone--middle { width: 220px; }
+
+.about-feature-text--wide { max-width: 620px; margin: 0 auto; }
+
+.about-also {
+  background: var(--bg-app-light);
+  padding: 80px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px));
+}
+
+.about-also-inner { max-width: 980px; margin: 0 auto; text-align: center; }
+
+.about-also-grid {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.about-also-grid li {
+  background: var(--bg-card-light);
+  border: 1px solid var(--border-primary-light);
+  border-radius: 4px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.about-also-grid b { display: block; color: var(--text-primary-light); font-size: 15px; font-weight: 600; }
+.about-also-grid span { color: var(--text-secondary-light); font-size: 14px; }
+.about-also-more { margin-top: 28px; color: var(--text-secondary-light); }
+.about-also-more a { color: var(--text-link-light); }
+
+@media (max-width: 768px) {
+  .about-hero-phones { gap: 10px; margin-top: 40px; }
+  .about-hero-phones .about-phone-frame--small { width: 30%; max-width: 150px; border-radius: 16px; }
+  .about-hero-phones .about-hero-phone--middle { width: 34%; max-width: 170px; }
+  .about-also { padding-top: 56px; padding-bottom: 56px; }
+}
