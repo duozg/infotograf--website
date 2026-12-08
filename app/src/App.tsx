@@ -3,7 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import { ColumnsProvider } from './context/ColumnsContext';
 import { LoginPage } from './features/auth/LoginPage';
-import { RegisterPage } from './features/auth/RegisterPage';
+import { GetAppPage } from './features/auth/GetAppPage';
 import { FeedPage } from './features/feed/FeedPage';
 import { ExplorePage } from './features/explore/ExplorePage';
 import { NotificationsPage } from './features/notifications/NotificationsPage';
@@ -157,7 +157,7 @@ export default function App() {
       />
       <Route
         path="/register"
-        element={<RequireGuest><RegisterPage /></RequireGuest>}
+        element={<RequireGuest><GetAppPage /></RequireGuest>}
       />
       <Route
         path="/@:username"
