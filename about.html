@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Infotograf — Safe, Simple Photo Sharing</title>
-  <meta name="description" content="Infotograf is a safe, simple photo-sharing app with a chronological feed, classic filters, built-in Fediverse federation, and privacy you control. No ads, no algorithms, no data harvesting.">
+  <title>Infotograf: photos and live rooms with friends</title>
+  <meta name="description" content="Photos and live rooms with friends. Talk, learn and play. No algorithm. Infotograf has a chronological photo feed, live voice rooms called Hangouts, games that teach you something, and tools for learning together.">
   <meta name="theme-color" content="#1c1a1b">
 
   <!-- Open Graph -->
   <meta property="og:title" content="About Infotograf">
-  <meta property="og:description" content="Safe, simple photo sharing. No algorithm, no ads, no data harvesting. Built-in Fediverse federation and privacy controls.">
+  <meta property="og:description" content="Photos and live rooms with friends. Talk, learn and play. No algorithm.">
+  <meta property="og:image" content="https://infotograf.com/images/showcase/lobby-live-dark.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://infotograf.com/about">
 
@@ -20,8 +21,8 @@
   <link rel="me" href="https://mastodon.social/@quentin97">
   <meta name="fediverse:creator" content="@quentin97@mastodon.social">
 
-  <link rel="stylesheet" href="/css/style.css?v=3">
-  <link rel="stylesheet" href="/css/about.css?v=3">
+  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/about.css?v=4">
 </head>
 <body>
 
@@ -31,182 +32,164 @@
       <a href="/" class="nav-logo">Infotograf</a>
       <ul class="nav-links">
         <li><a href="/about" class="nav-link-active">About</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/safety">Safety</a></li>
         <li><a href="/support">Support</a></li>
-        <li><a href="/fediverse">Fediverse</a></li>
+        <li><a href="/whats-new">What&rsquo;s new</a></li>
         <li><a href="/donate">Donate</a></li>
+        <li><a href="/login">Log in</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero -->
+  <!-- Hero: the one line, and three real screens -->
   <section class="about-hero">
-    <p class="about-hero-byline">Safe &middot; Simple &middot; Open</p>
+    <p class="about-hero-byline">Photos &middot; Live rooms &middot; Games</p>
     <h1 class="about-hero-title"><span class="about-hero-logo">Infotograf</span></h1>
-    <p class="about-hero-subtitle">
-      A photo-sharing app built around the things that matter &mdash; your privacy, your photos, and your freedom to leave.
-      No algorithm, no ads, no data harvesting. Just a chronological feed, classic filters, and a connection to the open Fediverse.
-    </p>
+    <p class="about-hero-subtitle">Photos and live rooms with friends. Talk, learn and play. No algorithm.</p>
     <div class="hero-cta-group">
       <a href="https://apps.apple.com/app/id6761331537" class="hero-cta">Download on the App Store</a>
       <a href="https://play.google.com/apps/testing/com.infotograf.android" class="hero-cta hero-cta--secondary">Get it on Google Play (Beta)</a>
     </div>
+    <div class="about-hero-phones" aria-hidden="false">
+      <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/lobby-live-dark.jpg" alt="The Hangout tab: your day and a friends-only room that's live now"></div>
+      <div class="about-phone-frame--small about-phone-frame--dark about-hero-phone--middle"><img src="/images/showcase/wordtrail-dark.jpg" alt="Word Trail in a room: the word WORM found, with a fact about worms"></div>
+      <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/zoomout-dark.jpg" alt="Zoom Out: the whole photo of a common starling after the round"></div>
+    </div>
   </section>
 
-
-  <!-- Feature 1: Chronological Feed -->
   <section class="about-feature about-feature--light">
     <div class="about-feature-inner">
-      <div class="about-feature-phone">
-        <div class="about-phone-frame">
-          <img src="/images/about-feed.png?v=2" alt="Infotograf chronological feed showing photos from friends in order" loading="lazy">
-        </div>
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small"><img src="/images/showcase/new-hangout.jpg" alt="Starting a hangout: pick a kind, Friends only, Go Live" loading="lazy"></div>
+        <div class="about-phone-frame--small"><img src="/images/showcase/stage.jpg" alt="Two people on stage in a hangout" loading="lazy"></div>
       </div>
       <div class="about-feature-text">
-        <span class="about-feature-label">The way it should be</span>
-        <h2 class="about-feature-heading">A feed that&rsquo;s truly yours</h2>
-        <p class="about-feature-desc">
-          Your feed shows posts from the people you follow, in the order they were shared. No algorithm decides what you see, no promoted content interrupts your scroll.
-        </p>
-        <p class="about-feature-desc">
-          Infotograf marks where you left off so you never miss a post. When you&rsquo;ve seen everything from the last 48 hours, we tell you &mdash; you&rsquo;re all caught up.
-        </p>
+        <span class="about-feature-label">Hangouts</span>
+        <h2 class="about-feature-heading">Start a room. Your friends drop in.</h2>
+        <p class="about-feature-desc">A Hangout is a live voice room. Pick what it&rsquo;s for: Chat, Music, Language, Gaming, Study or Debate. People join in the audience and raise a hand to speak.</p>
         <ul class="about-feature-list">
-          <li>Chronological timeline &mdash; newest first, always</li>
-          <li>Like, comment, bookmark, and share posts via DM</li>
-          <li>Double-tap to like with an animated heart</li>
-          <li>Explore tab for discovering popular posts beyond your feed</li>
+          <li>Friends only, or open to anyone</li>
+          <li>Schedule one for later</li>
+          <li>Hosts can mute, move or remove people</li>
+          <li>For people 18 and over; voice is live and never recorded by us</li>
         </ul>
       </div>
     </div>
   </section>
 
-
-  <!-- Feature 2: Safety & Privacy -->
   <section class="about-feature about-feature--dark">
     <div class="about-feature-inner about-feature-inner--reverse">
       <div class="about-feature-phones">
-        <div class="about-phone-frame--small about-phone-frame--dark">
-          <img src="/images/about-privacy.png?v=2" alt="Infotograf private account toggle" loading="lazy">
-        </div>
-        <div class="about-phone-frame--small about-phone-frame--dark">
-          <img src="/images/about-report.png?v=2" alt="Infotograf content reporting screen" loading="lazy">
-        </div>
+        <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/factfib-dark.jpg" alt="Fact or Fib: the answer FACT, the room split 1 to 0 and the fact explained" loading="lazy"></div>
+        <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/gamenight-dark.jpg" alt="Results after a game, with tonight&rsquo;s wins" loading="lazy"></div>
       </div>
       <div class="about-feature-text">
-        <span class="about-feature-label about-feature-label--dark">Built for trust</span>
-        <h2 class="about-feature-heading about-feature-heading--dark">Your safety is not optional</h2>
-        <p class="about-feature-desc about-feature-desc--dark">
-          Infotograf was designed from day one as a safe space for photography. There are no ads, which means there is no incentive to harvest your data or manipulate your attention. Your photos belong to you &mdash; not to an advertising engine.
-        </p>
-        <p class="about-feature-desc about-feature-desc--dark">
-          Make your account private so only people you approve can follow you. Block or mute anyone instantly &mdash; they won&rsquo;t know and they can&rsquo;t reach you. Report harmful content with detailed categories like spam, harassment, hate speech, or violence.
-        </p>
+        <span class="about-feature-label about-feature-label--dark">Games</span>
+        <h2 class="about-feature-heading about-feature-heading--dark">Play a game in the room.</h2>
+        <p class="about-feature-desc about-feature-desc--dark">Start one from the room and everyone on stage plays. Each answer comes with a short fact, and the results keep score across the evening.</p>
         <ul class="about-feature-list about-feature-list--dark">
-          <li>No ads, no tracking, no data harvesting</li>
-          <li>Private account mode &mdash; approve every follower</li>
-          <li>Block and mute users silently</li>
-          <li>Report posts, comments, or users with detailed categories</li>
-          <li>Disable comments on any of your posts</li>
-          <li>Granular notification controls for likes, comments, follows, and DMs</li>
+          <li>Fact or Fib, Name &rsquo;Em All, Sketch It, Hummingbird, Odd One Out</li>
+          <li>Game night: wins add up across games</li>
+          <li>The starter games are free</li>
         </ul>
       </div>
     </div>
   </section>
 
-
-  <!-- Feature 3: Fediverse -->
   <section class="about-feature about-feature--light">
     <div class="about-feature-inner">
-      <div class="about-feature-phones-stack">
-        <div class="about-phone-frame about-phone-frame--stacked">
-          <img src="/images/about-fedi-off.png?v=1" alt="Infotograf Federation is Off screen with toggle to enable" loading="lazy">
-        </div>
-        <div class="about-phone-frame about-phone-frame--stacked about-phone-frame--overlap">
-          <img src="/images/about-fedi-feed.png?v=1" alt="Infotograf feed showing posts from Mastodon and Pixelfed users alongside local posts" loading="lazy">
-        </div>
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small"><img src="/images/showcase/inorder.jpg" alt="In Order: cards on a timeline, right ones green, wrong ones moved to where they belong" loading="lazy"></div>
+        <div class="about-phone-frame--small"><img src="/images/showcase/closeenough.jpg" alt="Close Enough: guesses on a wooden ruler and the true value" loading="lazy"></div>
       </div>
       <div class="about-feature-text">
-        <span class="about-feature-label">Open by design</span>
-        <h2 class="about-feature-heading">Connected to the Fediverse</h2>
-        <p class="about-feature-desc">
-          Infotograf has ActivityPub built in. Toggle federation on, and your public posts are delivered to Mastodon, Pixelfed, and thousands of other servers. People on those networks can find you, follow you, like your photos, and leave comments &mdash; without creating an Infotograf account.
-        </p>
-        <p class="about-feature-desc">
-          Your Fediverse handle (<em>@you@infotograf.com</em>) works like an email address &mdash; anyone in the network can reach you. If you ever want to leave, your connections aren&rsquo;t locked inside a walled garden. That&rsquo;s the point.
-        </p>
-        <p class="about-feature-desc">
-          Federation is off by default &mdash; you choose when and whether to connect. When it&rsquo;s on, your feed shows local and remote content side by side, with clear labels showing where each post came from.
-        </p>
+        <span class="about-feature-label">Curiosity Pack</span>
+        <h2 class="about-feature-heading">Games that teach you something.</h2>
+        <p class="about-feature-desc">In Order: put events in time. Close Enough: guess a number on the ruler. Zoom Out: name the photo as it pulls back. Word Trail: find the hidden words. Each of you holds a different clue, so you have to talk.</p>
         <ul class="about-feature-list">
-          <li>One-tap federation toggle &mdash; on or off, your choice</li>
-          <li>Your own @handle on the open web</li>
-          <li>Follow and interact with Mastodon, Pixelfed, and other ActivityPub users</li>
-          <li>Delivery tracking &mdash; see which servers received your posts</li>
-          <li>Remote likes, comments, and followers shown in-app</li>
-          <li>Not locked in &mdash; your identity is portable</li>
+          <li>Daily 5: five rounds a day, the same for everyone</li>
+          <li>A daily Word Trail board</li>
+          <li>Keep a streak and see how friends did</li>
         </ul>
       </div>
     </div>
   </section>
 
-
-  <!-- Feature 4: Post Creation & Filters -->
   <section class="about-feature about-feature--dark">
     <div class="about-feature-inner about-feature-inner--reverse">
-      <div class="about-feature-phone">
-        <div class="about-phone-frame about-phone-frame--dark">
-          <img src="/images/about-carousel.png?v=2" alt="Infotograf multi-photo carousel post with swipeable images" loading="lazy">
-        </div>
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/lookup.jpg" alt="Look up: the word aurora with its pronunciation and meaning" loading="lazy"></div>
       </div>
       <div class="about-feature-text">
-        <span class="about-feature-label about-feature-label--dark">Create and share</span>
-        <h2 class="about-feature-heading about-feature-heading--dark">Photos, filters, and carousels</h2>
-        <p class="about-feature-desc about-feature-desc--dark">
-          Post single photos or swipeable carousels with up to five images. Add a caption, tag a location, and choose from over 15 classic filters &mdash; Clarendon, Gingham, Moon, Lark, Juno, and more &mdash; inspired by the ones that made mobile photography an art form.
-        </p>
-        <p class="about-feature-desc about-feature-desc--dark">
-          Your posts support nested comments with replies, and you can disable comments on any post you choose. Every post shows likes from both Infotograf and the Fediverse.
-        </p>
+        <span class="about-feature-label about-feature-label--dark">Learn while you talk</span>
+        <h2 class="about-feature-heading about-feature-heading--dark">Look it up without leaving the room.</h2>
+        <p class="about-feature-desc about-feature-desc--dark">Tap any word in the chat or a caption to see what it means and hear it said. Save it to your Word book and review it later.</p>
         <ul class="about-feature-list about-feature-list--dark">
-          <li>15+ filters: Clarendon, Gingham, Moon, Lark, Reyes, Juno, Slumber, and more</li>
-          <li>Multi-photo carousels with swipe navigation</li>
-          <li>Captions up to 2,200 characters with hashtag and mention support</li>
-          <li>Location tagging and comment controls</li>
+          <li>Live captions, made on your phone</li>
+          <li>Translate messages and captions</li>
+          <li>Q&amp;A, a shared focus timer, chords and a tuner</li>
         </ul>
       </div>
     </div>
   </section>
 
-
-  <!-- Feature 5: Direct Messaging -->
   <section class="about-feature about-feature--light">
     <div class="about-feature-inner">
-      <div class="about-feature-phone">
-        <div class="about-phone-frame">
-          <img src="/images/about-dm.png?v=2" alt="Infotograf direct messaging with typing indicator, emoji, and voice messages" loading="lazy">
-        </div>
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small"><img src="/images/showcase/post.jpg" alt="A photo post: seven photos, a song, likes and comments" loading="lazy"></div>
       </div>
       <div class="about-feature-text">
-        <span class="about-feature-label">More than just photos</span>
-        <h2 class="about-feature-heading">Conversations that feel real</h2>
-        <p class="about-feature-desc">
-          Send text, photos, and voice messages to anyone on Infotograf. See when someone is typing, know when they&rsquo;re online, and react to messages with emoji &mdash; all in real time.
-        </p>
-        <p class="about-feature-desc">
-          Share posts directly into a conversation. Reply to specific messages with quoted threads. Forward photos from your feed to a friend in two taps.
-        </p>
+        <span class="about-feature-label">Photos</span>
+        <h2 class="about-feature-heading">Post photos. See your friends&rsquo; in order.</h2>
+        <p class="about-feature-desc">Your feed shows people you follow, newest first. No algorithm picks what you see, and no ads.</p>
         <ul class="about-feature-list">
-          <li>Text, photo, and voice messages</li>
-          <li>Real-time typing indicators and online presence</li>
-          <li>Emoji reactions on any message</li>
-          <li>Reply threads and post sharing</li>
+          <li>Classic filters and carousels of up to 10 photos</li>
+          <li>Add a song or the sound of the moment</li>
+          <li>Photo DNA: the camera details behind a photo; the place stays private</li>
+          <li>Messages with photos and voice notes</li>
         </ul>
       </div>
     </div>
   </section>
 
+  <!-- Safety: short, with a link to the full page -->
+  <section class="about-feature about-feature--dark">
+    <div class="about-feature-inner">
+      <div class="about-feature-text about-feature-text--wide">
+        <span class="about-feature-label about-feature-label--dark">Safety</span>
+        <h2 class="about-feature-heading about-feature-heading--dark">You decide who reaches you.</h2>
+        <ul class="about-feature-list about-feature-list--dark">
+          <li>Private account: you approve every follower</li>
+          <li>Messages from people you don&rsquo;t follow wait in Requests</li>
+          <li>Block, mute and report from any post, profile or room</li>
+          <li>See where you&rsquo;re logged in and log out any phone</li>
+          <li>Download your data or delete your account at any time</li>
+        </ul>
+        <p class="about-feature-desc about-feature-desc--dark"><a href="/safety">How we keep Infotograf safe</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Also in Infotograf: words only, every item is something you can do -->
+  <section class="about-also">
+    <div class="about-also-inner">
+      <h2 class="about-feature-heading">Also in Infotograf</h2>
+      <ul class="about-also-grid">
+        <li><b>Word book</b><span>Words you save, with reviews</span></li>
+        <li><b>Study timer</b><span>Focus together, mics off</span></li>
+        <li><b>Q&amp;A</b><span>Ask the room, vote questions up</span></li>
+        <li><b>Debate board</b><span>Points for and against</span></li>
+        <li><b>Tuner and chords</b><span>For music rooms</span></li>
+        <li><b>Topic cards and polls</b><span>Something to talk about</span></li>
+        <li><b>Daily 5</b><span>Five rounds a day</span></li>
+        <li><b>Photo DNA</b><span>The story behind a photo</span></li>
+        <li><b>Voice notes</b><span>In messages and on photos</span></li>
+        <li><b>Language rooms</b><span>Talk in two languages</span></li>
+      </ul>
+      <p class="about-also-more"><a href="/whats-new">What&rsquo;s new</a> &middot; <a href="/guides">Guides</a></p>
+    </div>
+  </section>
 
   <!-- Support Section -->
   <section class="about-support">
@@ -230,8 +213,8 @@
 
   <!-- Final CTA -->
   <section class="about-cta">
-    <h2 class="about-cta-heading">Safe, simple, and open.</h2>
-    <p class="about-cta-text">Infotograf is free, respects your privacy, connects to the Fediverse, and is available on iOS and Android.</p>
+    <h2 class="about-cta-heading">Get Infotograf</h2>
+    <p class="about-cta-text">Free on iPhone and Android.</p>
     <div class="hero-cta-group">
       <a href="https://apps.apple.com/app/id6761331537" class="hero-cta">Download on the App Store</a>
       <a href="https://play.google.com/apps/testing/com.infotograf.android" class="hero-cta hero-cta--secondary">Get it on Google Play (Beta)</a>
@@ -244,12 +227,15 @@
       <span class="footer-logo">Infotograf</span>
       <ul class="footer-links">
         <li><a href="/about">About</a></li>
+        <li><a href="/whats-new">What&rsquo;s new</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/safety">Safety</a></li>
         <li><a href="/privacy">Privacy Policy</a></li>
         <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/guidelines">Guidelines</a></li>
         <li><a href="/child-safety">Child Safety</a></li>
         <li><a href="/support">Support</a></li>
-        <li><a href="/fediverse">Fediverse</a></li>
+        <li><a href="/delete-account">Delete Your Account</a></li>
         <li><a href="/donate">Donate</a></li>
       </ul>
     </div>

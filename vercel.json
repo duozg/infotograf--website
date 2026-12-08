@@ -3,41 +3,131 @@
   "outputDirectory": "_out",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/moderation", "destination": "/guidelines", "permanent": true }
+    {
+      "source": "/moderation",
+      "destination": "/guidelines",
+      "permanent": true
+    },
+    {
+      "source": "/help",
+      "destination": "/support",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/about",      "destination": "/about.html" },
-    { "source": "/privacy",    "destination": "/privacy.html" },
-    { "source": "/terms",      "destination": "/terms.html" },
-    { "source": "/support",    "destination": "/support.html" },
-    { "source": "/guidelines", "destination": "/guidelines.html" },
-    { "source": "/fediverse",  "destination": "/fediverse.html" },
-    { "source": "/donate",     "destination": "/donate.html" },
-    { "source": "/verified",      "destination": "/verified.html" },
-    { "source": "/child-safety", "destination": "/child-safety.html" },
-    { "source": "/delete-account", "destination": "/delete-account.html" },
-    { "source": "/account-deletion", "destination": "/delete-account.html" },
-    { "source": "/(.*)",       "destination": "/index.html" }
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/support",
+      "destination": "/support.html"
+    },
+    {
+      "source": "/guidelines",
+      "destination": "/guidelines.html"
+    },
+    {
+      "source": "/fediverse",
+      "destination": "/fediverse.html"
+    },
+    {
+      "source": "/donate",
+      "destination": "/donate.html"
+    },
+    {
+      "source": "/verified",
+      "destination": "/verified.html"
+    },
+    {
+      "source": "/child-safety",
+      "destination": "/child-safety.html"
+    },
+    {
+      "source": "/delete-account",
+      "destination": "/delete-account.html"
+    },
+    {
+      "source": "/account-deletion",
+      "destination": "/delete-account.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides.html"
+    },
+    {
+      "source": "/safety",
+      "destination": "/safety.html"
+    },
+    {
+      "source": "/whats-new",
+      "destination": "/whats-new.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/css/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     },
     {
       "source": "/images/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]

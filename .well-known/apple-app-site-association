@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5HM7Z3GTZH.com.infotograf.app"],
+        "components": [
+          { "/": "/@*", "comment": "profiles" },
+          { "/": "/p/*", "comment": "posts" },
+          { "/": "/h/*", "comment": "hangout invites" }
+        ]
+      }
+    ]
+  }
+}

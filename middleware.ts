@@ -37,6 +37,58 @@ const ALLOWED_COUNTRIES = new Set([
   "PL","PT","RO","SK","SI","ES","SE",
 ]);
 
+const APP_STORE_ID = "6761331537";
+const PLAY_URL = "https://play.google.com/apps/testing/com.infotograf.android";
+
+/** One small page for a shared post or Hangout: preview tags, the photo, "Open in Infotograf" and store buttons. */
+function sharePage(p: { path: string; title: string; text: string; image: string; owner: string }): string {
+  const link = `https://infotograf.com${p.path}`;
+  const t = escapeHtml(p.title), d = escapeHtml(p.text), img = escapeHtml(p.image);
+  const androidOpen = `intent://infotograf.com${p.path}#Intent;scheme=https;package=com.infotograf.android;S.browser_fallback_url=${encodeURIComponent(PLAY_URL)};end`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${t}</title>
+  <meta name="description" content="${d}">
+  <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}, app-argument=${escapeHtml(link)}">
+  <meta property="og:site_name" content="Infotograf">
+  <meta property="og:title" content="${t}">
+  <meta property="og:description" content="${d}">
+  <meta property="og:url" content="${escapeHtml(link)}">
+  ${img ? `<meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image">` : `<meta name="twitter:card" content="summary">`}
+  <meta name="theme-color" content="#3b5e8a">
+  <link rel="stylesheet" href="/css/style.css?v=4">
+  <style>
+    .share { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
+    .share-card { background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; overflow: hidden; }
+    .share-card img { display: block; width: 100%; height: auto; }
+    .share-body { padding: 14px 16px; color: #333; font-size: 15px; line-height: 1.5; }
+    .share-body b { color: #3b6994; }
+    .share-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+    .share-actions a { text-align: center; }
+  </style>
+</head>
+<body style="background:#efedee">
+  <nav class="nav"><div class="nav-inner"><a href="/about" class="nav-logo">Infotograf</a></div></nav>
+  <main class="share">
+    <div class="share-card">
+      ${img ? `<img src="${img}" alt="${escapeHtml(p.owner ? "Photo by @" + p.owner : "Photo")}">` : ""}
+      <div class="share-body">${p.owner ? `<b>@${escapeHtml(p.owner)}</b> ` : `<b>${t}</b><br>`}${d}</div>
+    </div>
+    <div class="share-actions">
+      <a class="hero-cta" href="${escapeHtml(androidOpen)}" id="open-android" hidden>Open in Infotograf</a>
+      <a class="hero-cta" href="https://apps.apple.com/app/id${APP_STORE_ID}">Get Infotograf on the App Store</a>
+      <a class="hero-cta hero-cta--secondary" href="${PLAY_URL}">Get it on Google Play (Beta)</a>
+      <a href="/about" style="color:#3b6994">What is Infotograf?</a>
+    </div>
+  </main>
+  <script>if (/Android/i.test(navigator.userAgent)) document.getElementById("open-android").hidden = false;</script>
+</body>
+</html>`;
+}
+
 export default async function middleware(request: Request): Promise<Response | undefined> {
   const url = new URL(request.url);
 
@@ -128,53 +180,41 @@ export default async function middleware(request: Request): Promise<Response | u
     return undefined;
   }
 
-  // ── RSS feed search proxy (Feedly API) ──
-  if (url.pathname === "/api/rss/search") {
-    const query = url.searchParams.get("q") || "";
-    const count = url.searchParams.get("count") || "12";
-    const feedlyUrl = `https://cloud.feedly.com/v3/search/feeds?query=${encodeURIComponent(query)}&count=${count}`;
-    try {
-      const res = await fetch(feedlyUrl);
-      const body = await res.text();
-      return new Response(body, {
-        status: res.status,
-        headers: {
-          "Content-Type": "application/json",
-          "Access-Control-Allow-Origin": "https://infotograf.com",
-          "Cache-Control": "public, max-age=300",
-        },
-      });
-    } catch {
-      return new Response(JSON.stringify({ results: [] }), {
-        status: 200,
-        headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "https://infotograf.com" },
-      });
+  // ── Share pages: /p/:id (a public post) and /h/:id (a Hangout invite), for people and link previews ──
+  // Public data only: the API hides private accounts' posts from a logged-out viewer. Hangout pages show
+  // nothing about the room (it may be friends-only); the app decides who can join.
+  const postMatch = url.pathname.match(/^\/p\/([A-Za-z0-9-]{8,64})$/);
+  const hangoutMatch = url.pathname.match(/^\/h\/([A-Za-z0-9-]{8,64})$/);
+  if (postMatch || hangoutMatch) {
+    const path = url.pathname;
+    let title = "A Hangout on Infotograf";
+    let text = "You're invited to a live Hangout. Open it in the app to join.";
+    let image = "";
+    let owner = "";
+    if (postMatch) {
+      title = "This photo isn't available";
+      text = "It may be private or deleted.";
+      try {
+        const res = await fetch(`${RAILWAY_BASE}/api/posts/${postMatch[1]}`, { headers: { Accept: "application/json" } });
+        if (res.ok) {
+          const post = (await res.json()) as { username?: string; caption?: string | null; imageUrl?: string; thumbnailUrl?: string };
+          owner = post.username ?? "";
+          title = owner ? `@${owner} on Infotograf` : "A photo on Infotograf";
+          text = (post.caption ?? "").slice(0, 300) || "A photo on Infotograf";
+          const raw = post.imageUrl || post.thumbnailUrl || "";
+          image = raw ? (raw.startsWith("http") ? raw : `${RAILWAY_BASE}${raw}`) : "";
+        }
+      } catch { /* show the "isn't available" page */ }
     }
+    return new Response(sharePage({ path, title, text, image, owner }), {
+      status: 200,
+      headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" },
+    });
   }
 
-  // ── RSS feed fetch proxy ──
-  if (url.pathname === "/api/rss/fetch") {
-    const feedUrl = url.searchParams.get("url");
-    if (!feedUrl) {
-      return new Response("Missing url parameter", { status: 400 });
-    }
-    try {
-      const res = await fetch(feedUrl, {
-        headers: { Accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
-      });
-      const body = await res.text();
-      return new Response(body, {
-        status: res.status,
-        headers: {
-          "Content-Type": res.headers.get("Content-Type") || "text/xml",
-          "Access-Control-Allow-Origin": "https://infotograf.com",
-          "Cache-Control": "public, max-age=300",
-        },
-      });
-    } catch {
-      return new Response("Failed to fetch feed", { status: 502 });
-    }
-  }
+  // Our own files in /.well-known (security.txt) are served by the site, not the API.
+  // (Add "/.well-known/assetlinks.json" here once that file exists: it needs the Play app-signing SHA-256.)
+  if (url.pathname === "/.well-known/security.txt" || url.pathname === "/.well-known/apple-app-site-association") return undefined;
 
   if (url.pathname.startsWith("/.well-known/") || url.pathname.startsWith("/nodeinfo/") || url.pathname.startsWith("/ap/")) {
     const target = `${RAILWAY_BASE}${url.pathname}${url.search}`;
@@ -214,5 +254,5 @@ export default async function middleware(request: Request): Promise<Response | u
 }
 
 export const config = {
-  matcher: ["/@:path*", "/.well-known/:path*", "/nodeinfo/:path*", "/ap/:path*", "/api/rss/:path*"],
+  matcher: ["/@:path*", "/p/:path*", "/h/:path*", "/.well-known/:path*", "/nodeinfo/:path*", "/ap/:path*"],
 };
