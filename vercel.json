@@ -44,6 +44,10 @@
       "destination": "/donate.html"
     },
     {
+      "source": "/supporters",
+      "destination": "/supporters.html"
+    },
+    {
       "source": "/verified",
       "destination": "/verified.html"
     },
