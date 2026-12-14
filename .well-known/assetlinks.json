@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.infotograf.android",
+      "sha256_cert_fingerprints": [
+        "A5:C6:C4:FD:68:73:AF:A4:66:89:92:B0:A4:29:70:1D:E0:F2:BA:9D:08:DE:5D:3B:70:D3:41:74:8A:8E:D1:18"
+      ]
+    }
+  }
+]
