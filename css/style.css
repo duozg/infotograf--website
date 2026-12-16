@@ -201,6 +201,17 @@ body {
   border-color: #555;
 }
 
+/* A store that isn't open yet: looks like a button, isn't one. */
+.hero-cta--soon {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.hero-cta--soon:hover {
+  opacity: 0.75;
+  transform: none;
+}
+
 .hero-cta:hover {
   opacity: 0.9;
   transform: translateY(-1px);
