@@ -212,9 +212,8 @@ export default async function middleware(request: Request): Promise<Response | u
     });
   }
 
-  // Our own files in /.well-known (security.txt) are served by the site, not the API.
-  // (Add "/.well-known/assetlinks.json" here once that file exists: it needs the Play app-signing SHA-256.)
-  if (url.pathname === "/.well-known/security.txt" || url.pathname === "/.well-known/apple-app-site-association") return undefined;
+  // Our own files in /.well-known (security.txt, app links for iOS + Android) are served by the site, not the API.
+  if (url.pathname === "/.well-known/security.txt" || url.pathname === "/.well-known/apple-app-site-association" || url.pathname === "/.well-known/assetlinks.json") return undefined;
 
   if (url.pathname.startsWith("/.well-known/") || url.pathname.startsWith("/nodeinfo/") || url.pathname.startsWith("/ap/")) {
     const target = `${RAILWAY_BASE}${url.pathname}${url.search}`;
