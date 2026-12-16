@@ -51,6 +51,7 @@ head = re.sub(r'\n  <meta (property="og:[a-z_]+"|name="twitter:card")[^>]*>', ''
 head = head.replace('<a href="/safety" class="nav-link-active">', '<a href="/safety">').replace('<a href="/whats-new">', '<a href="/whats-new" class="nav-link-active">')
 body = "\n\n".join(render(open(f).read()) for f in files)
 page = head + f'''  <!-- Page Header -->
+  <main>
   <div class="content-page-header">
     <h1>What&rsquo;s new</h1>
     <p class="last-updated">Every version of Infotograf, newest first.</p>
@@ -62,6 +63,7 @@ page = head + f'''  <!-- Page Header -->
 {body}
 
   </div>
+  </main>
 
 ''' + foot
 open(os.path.join(root, "whats-new.html"), "w").write(page)

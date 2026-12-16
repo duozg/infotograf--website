@@ -143,6 +143,8 @@
   border: 1px solid var(--accent-red, #ed4956);
 }
 
+.sender { display: block; font-weight: 600; }
+
 .bubbleTime {
   font-size: 10px;
   color: var(--t3);

@@ -111,10 +111,23 @@ export interface LastMessage {
 
 export interface Conversation {
   id: string;
+  isGroup?: boolean;
+  name?: string | null;
   members: User[];
   lastMessage?: LastMessage;
   unreadCount?: number;
   updatedAt: string;
+}
+
+// An ordinary DM opens one person's profile. A group has its own name and no profile.
+export function conversationHeading(conversation: Conversation, myId?: string) {
+  const others = conversation.members.filter(member => member.id !== myId);
+  if (conversation.isGroup) {
+    const title = conversation.name || others.map(member => member.username).join(', ') || 'Group chat';
+    return { title, person: undefined };
+  }
+  const person = others[0] || conversation.members[0];
+  return { title: person?.username || 'Chat', person };
 }
 
 export interface CoalescedActor {

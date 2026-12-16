@@ -24,7 +24,7 @@
   <link rel="me" href="https://mastodon.social/@quentin97">
   <meta name="fediverse:creator" content="@quentin97@mastodon.social">
 
-  <link rel="stylesheet" href="/css/style.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=7">
 </head>
 <body>
 
@@ -43,6 +43,7 @@
   </nav>
 
   <!-- Page Header -->
+  <main>
   <div class="content-page-header">
     <h1>Supporters</h1>
     <p class="last-updated">Infotograf is free, and stays basically everything.</p>
@@ -55,15 +56,15 @@
 
     <h2>Free and Supporter</h2>
     <table class="supporter-table">
-      <thead><tr><th></th><th>Free</th><th>Supporter</th></tr></thead>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Supporter</th></tr></thead>
       <tbody>
-        <tr><td>Hosting Hangouts</td><td>2 hours a day</td><td>As long as you like</td></tr>
-        <tr><td>Your camera in Hangouts</td><td>1 hour a day</td><td>As long as you like</td></tr>
-        <tr><td>Cameras on at once</td><td>2</td><td>2</td></tr>
-        <tr><td>People on stage</td><td>8</td><td>12</td></tr>
-        <tr><td>Clubs coming up</td><td>5</td><td>Unlimited</td></tr>
-        <tr><td>Coins</td><td>Earned by playing</td><td>Plus 200 a month</td></tr>
-        <tr><td>Your look</td><td>&mdash;</td><td>Supporter badge, name colour, avatar frame</td></tr>
+        <tr><th scope="row">Hosting Hangouts</th><td>2 hours a day</td><td>As long as you like</td></tr>
+        <tr><th scope="row">Your camera in Hangouts</th><td>1 hour a day</td><td>As long as you like</td></tr>
+        <tr><th scope="row">Cameras on at once</th><td>2</td><td>2</td></tr>
+        <tr><th scope="row">People on stage</th><td>8</td><td>12</td></tr>
+        <tr><th scope="row">Clubs coming up</th><td>5</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Coins</th><td>Earned by playing</td><td>Plus 200 a month</td></tr>
+        <tr><th scope="row">Your look</th><td>&mdash;</td><td>Supporter badge, name colour, avatar frame</td></tr>
       </tbody>
     </table>
 
@@ -93,12 +94,14 @@
 
   <style>
     .supporter-table { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 15px; }
-    .supporter-table th, .supporter-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2dfe0; vertical-align: top; }
+    .supporter-table th, .supporter-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border-primary-light); vertical-align: top; }
     .supporter-table th { font-weight: 600; }
-    .content-body details { border-bottom: 1px solid #e2dfe0; padding: 12px 0; }
+    .content-body details { border-bottom: 1px solid var(--border-primary-light); padding: 12px 0; }
     .content-body summary { cursor: pointer; font-weight: 600; }
     @media (max-width: 480px) { .supporter-table { font-size: 13px; } .supporter-table th, .supporter-table td { padding: 8px 4px; } }
   </style>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
