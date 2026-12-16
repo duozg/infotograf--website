@@ -89,11 +89,11 @@
       <div class="fedi-prose">
         <p>
           You know how email works right? You can have Gmail and send a message to someone on Outlook.
-          Different apps, same system. Noone owns email.
+          Different apps, same system. No one owns email.
         </p>
         <p>
           The Fediverse is the same idea but for social media. Platforms like Mastodon, Pixelfed,
-          and Infotograf are all seperate apps — but they can talk to each other. So if you post a photo
+          and Infotograf are all separate apps — but they can talk to each other. So if you post a photo
           on Infotograf, someone on Mastodon can see it, like it, and comment on it. And you'll see
           their interactions right in your feed.
         </p>
@@ -252,7 +252,7 @@
             </svg>
           </div>
           <h3>Completely opt-in</h3>
-          <p>You decide wether to turn it on or not. Nothing changes unless you want it to. Private accounts stay private, always.</p>
+          <p>You decide whether to turn it on or not. Nothing changes unless you want it to. Private accounts stay private, always.</p>
         </div>
       </div>
     </div>
@@ -267,7 +267,7 @@
       <div class="fedi-prose">
         <p>
           I was in a cafe early 2026 and I thought — what if your Infotograf photos could
-          reach people on Mastodon and Pixelfed, and theirs could reach you? Turns out theres
+          reach people on Mastodon and Pixelfed, and theirs could reach you? Turns out there's
           a W3C standard for exactly that. It's called ActivityPub, and I decided to build it
           into Infotograf from scratch.
         </p>
@@ -331,7 +331,7 @@
           <div class="fedi-journal-content">
             <h3>Step 2 — Cryptographic keys</h3>
             <p>
-              In the Fediverse, servers dont just trust eachother blindly. Every message has to
+              In the Fediverse, servers don't just trust each other blindly. Every message has to
               be signed with a cryptographic key so the receiving server can verify it's genuine.
               I generate a unique RSA-2048 keypair for each user who opts in — the private key
               stays on our server, the public key is shared in their Actor profile so anyone
@@ -384,7 +384,7 @@
             <p>
               I built a Redis job queue for this so deliveries happen in the background — you
               get your response instantly, and the federation stuff happens behind the scenes.
-              If a server is down, we retry automaticaly with exponential backoff.
+              If a server is down, we retry automatically with exponential backoff.
             </p>
             <!-- Illustration: photo delivery flow -->
             <div class="fedi-illustration">

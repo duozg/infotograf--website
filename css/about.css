@@ -605,3 +605,8 @@
   .about-hero-phones .about-hero-phone--middle { width: 34%; max-width: 170px; }
   .about-also { padding-top: 56px; padding-bottom: 56px; }
 }
+
+/* Questions: short answers, tap to open (uses .faq-item from style.css) */
+.about-faq { padding: 80px 24px; background: var(--bg-app-light); }
+.about-faq-inner { max-width: 720px; margin: 0 auto; }
+[data-theme="dark"] .about-faq { background: var(--bg-app-dark); }
