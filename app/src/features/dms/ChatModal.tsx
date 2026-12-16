@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import styles from './ChatModal.module.css';
 import { Avatar } from '../../components/Avatar';
 import { api } from '../../api/client';
-import { Conversation, Message } from '../../models';
+import { Conversation, Message, conversationHeading } from '../../models';
 import { parsePaginated } from '../../api/client';
 import { timeAgo } from '../../utils/timeAgo';
 import { imageUrl } from '../../utils/imageUrl';
@@ -27,7 +27,7 @@ export function ChatModal({ conversation, onClose }: ChatModalProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const lastMessageIdRef = useRef<string | null>(null);
 
-  const otherMember = conversation.members.find(m => m.id !== user?.id) || conversation.members[0];
+  const { title, person } = conversationHeading(conversation, user?.id);
 
   const fetchMessages = useCallback(async () => {
     try {
@@ -139,12 +139,12 @@ export function ChatModal({ conversation, onClose }: ChatModalProps) {
           <button className={styles.backBtn} onClick={onClose}>‹</button>
           <div
             className={styles.headerInfo}
-            onClick={() => navigate(`/profile/${otherMember?.username}`)}
+            onClick={person ? () => navigate(`/profile/${person.username}`) : undefined}
           >
-            <Avatar src={otherMember?.avatarUrl} username={otherMember?.username} size="md" />
+            <Avatar src={person?.avatarUrl} username={title} size="md" />
           </div>
           <div style={{ flex: 1 }}>
-            <div className={styles.headerName}>{otherMember?.username}</div>
+            <div className={styles.headerName}>{title}</div>
           </div>
         </div>
 
@@ -162,6 +162,7 @@ export function ChatModal({ conversation, onClose }: ChatModalProps) {
               </div>
               {group.msgs.map(msg => {
                 const isMine = msg.senderId === user?.id;
+                const sender = conversation.members.find(member => member.id === msg.senderId);
                 const imgUrl = imageUrl(msg.imageUrl);
 
                 return (
@@ -171,9 +172,10 @@ export function ChatModal({ conversation, onClose }: ChatModalProps) {
                     onDoubleClick={() => setReplyTo(msg)}
                   >
                     {!isMine && (
-                      <Avatar src={otherMember?.avatarUrl} username={otherMember?.username} size="sm" />
+                      <Avatar src={sender?.avatarUrl} username={sender?.username} size="sm" />
                     )}
                     <div>
+                      {conversation.isGroup && !isMine && <small>{sender?.username || 'Former member'}</small>}
                       {msg.replyTo && (
                         <div className={styles.replyPreview}>
                           {msg.replyTo.body || 'Photo'}

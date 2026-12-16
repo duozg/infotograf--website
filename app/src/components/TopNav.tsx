@@ -5,7 +5,7 @@ import { useAppState } from '../context/AppStateContext';
 import { useAuth } from '../context/AuthContext';
 import { FediverseIcon } from './FediverseIcon';
 import { api, parsePaginated } from '../api/client';
-import { AppNotification, Conversation, User, HashtagSuggestion, RemoteActorSummary } from '../models';
+import { AppNotification, Conversation, User, HashtagSuggestion, RemoteActorSummary, conversationHeading } from '../models';
 import { Avatar } from './Avatar';
 import { ChatWidget } from './ChatWidget';
 import { RemoteActorModal } from '../features/fediverse/RemoteActorModal';
@@ -104,10 +104,7 @@ export function TopNav({ onNewPost }: { onNewPost: () => void }) {
   };
 
   // Floating chat state
-  const [activeChat, setActiveChat] = useState<{
-    conversationId: string;
-    otherUser: { username: string; avatarUrl?: string };
-  } | null>(null);
+  const [activeChat, setActiveChat] = useState<Conversation | null>(null);
 
   const fetchNotifications = useCallback(async () => {
     setNotifLoading(true);
@@ -152,18 +149,9 @@ export function TopNav({ onNewPost }: { onNewPost: () => void }) {
     }
   }, [showDmDropdown, fetchConversations]);
 
-  const getOtherMember = (conv: Conversation) => {
-    if (!user) return conv.members[0];
-    return conv.members.find(m => m.id !== user.id) || conv.members[0];
-  };
-
   const handleDmConversationClick = (conv: Conversation) => {
-    const other = getOtherMember(conv);
     setShowDmDropdown(false);
-    setActiveChat({
-      conversationId: conv.id,
-      otherUser: { username: other?.username || 'Unknown', avatarUrl: other?.avatarUrl },
-    });
+    setActiveChat(conv);
   };
 
   const handleNotifClick = (notif: AppNotification) => {
@@ -388,7 +376,7 @@ export function TopNav({ onNewPost }: { onNewPost: () => void }) {
                   )}
 
                   {!dmLoading && conversations.map(conv => {
-                    const other = getOtherMember(conv);
+                    const { title, person } = conversationHeading(conv, user?.id);
                     const lastMsg = conv.lastMessage;
                     let preview = '';
                     if (lastMsg) {
@@ -405,9 +393,9 @@ export function TopNav({ onNewPost }: { onNewPost: () => void }) {
                         className={styles.dmItem}
                         onClick={() => handleDmConversationClick(conv)}
                       >
-                        <Avatar src={other?.avatarUrl} username={other?.username} size="lg" />
+                        <Avatar src={person?.avatarUrl} username={title} size="lg" />
                         <div className={styles.dmItemInfo}>
-                          <div className={styles.dmItemName}>{other?.username || 'Unknown'}</div>
+                          <div className={styles.dmItemName}>{title}</div>
                           <div className={styles.dmItemRow}>
                             {preview && <span className={styles.dmItemPreview}>{preview}</span>}
                             {lastMsg && <span className={styles.dmItemTime}>{timeAgo(lastMsg.createdAt)}</span>}
@@ -521,8 +509,8 @@ export function TopNav({ onNewPost }: { onNewPost: () => void }) {
       {/* Floating chat widget */}
       {activeChat && (
         <ChatWidget
-          conversationId={activeChat.conversationId}
-          otherUser={activeChat.otherUser}
+          key={activeChat.id}
+          conversation={activeChat}
           onClose={() => setActiveChat(null)}
         />
       )}

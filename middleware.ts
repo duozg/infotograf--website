@@ -38,13 +38,13 @@ const ALLOWED_COUNTRIES = new Set([
 ]);
 
 const APP_STORE_ID = "6761331537";
-const PLAY_URL = "https://play.google.com/apps/testing/com.infotograf.android";
+const GET_APP_URL = "https://infotograf.com/about#get-the-app";
 
 /** One small page for a shared post or Hangout: preview tags, the photo, "Open in Infotograf" and store buttons. */
 function sharePage(p: { path: string; title: string; text: string; image: string; owner: string }): string {
   const link = `https://infotograf.com${p.path}`;
   const t = escapeHtml(p.title), d = escapeHtml(p.text), img = escapeHtml(p.image);
-  const androidOpen = `intent://infotograf.com${p.path}#Intent;scheme=https;package=com.infotograf.android;S.browser_fallback_url=${encodeURIComponent(PLAY_URL)};end`;
+  const androidOpen = `intent://infotograf.com${p.path}#Intent;scheme=https;package=com.infotograf.android;S.browser_fallback_url=${encodeURIComponent(GET_APP_URL)};end`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,18 +59,18 @@ function sharePage(p: { path: string; title: string; text: string; image: string
   <meta property="og:url" content="${escapeHtml(link)}">
   ${img ? `<meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image">` : `<meta name="twitter:card" content="summary">`}
   <meta name="theme-color" content="#3b5e8a">
-  <link rel="stylesheet" href="/css/style.css?v=4">
+  <link rel="stylesheet" href="/css/style.css?v=7">
   <style>
     .share { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
-    .share-card { background: #fff; border: 1px solid #d4d4d4; border-radius: 4px; overflow: hidden; }
+    .share-card { background: var(--bg-card-light); border: 1px solid var(--border-primary-light); border-radius: 4px; overflow: hidden; }
     .share-card img { display: block; width: 100%; height: auto; }
-    .share-body { padding: 14px 16px; color: #333; font-size: 15px; line-height: 1.5; }
-    .share-body b { color: #3b6994; }
-    .share-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
-    .share-actions a { text-align: center; }
+    .share-body { padding: 14px 16px; color: var(--text-primary-light); font-size: 15px; line-height: 1.5; }
+    .share-body b { color: var(--text-link-light); }
+    .share-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; text-align: center; }
+    .share-actions [hidden] { display: none; }
   </style>
 </head>
-<body style="background:#efedee">
+<body>
   <nav class="nav"><div class="nav-inner"><a href="/about" class="nav-logo">Infotograf</a></div></nav>
   <main class="share">
     <div class="share-card">
@@ -80,8 +80,8 @@ function sharePage(p: { path: string; title: string; text: string; image: string
     <div class="share-actions">
       <a class="hero-cta" href="${escapeHtml(androidOpen)}" id="open-android" hidden>Open in Infotograf</a>
       <a class="hero-cta" href="https://apps.apple.com/app/id${APP_STORE_ID}">Get Infotograf on the App Store</a>
-      <a class="hero-cta hero-cta--secondary" href="${PLAY_URL}">Get it on Google Play (Beta)</a>
-      <a href="/about" style="color:#3b6994">What is Infotograf?</a>
+      <span class="hero-cta hero-cta--secondary hero-cta--soon">Coming soon to Google Play</span>
+      <a href="/about" style="color:var(--text-link-light)">What is Infotograf?</a>
     </div>
   </main>
   <script>if (/Android/i.test(navigator.userAgent)) document.getElementById("open-android").hidden = false;</script>

@@ -45,7 +45,7 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
 interface AuthContextValue {
   user: User | null;
   initialized: boolean;
-  login: (username: string, password: string) => Promise<void>;
+  login: (username: string, password: string, otp?: string) => Promise<void>;
   register: (data: { username: string; email: string; password: string; phone: string; phoneToken: string }) => Promise<void>;
   logout: () => void;
   updateUser: (data: Partial<User>) => void;
@@ -85,8 +85,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const login = useCallback(async (username: string, password: string) => {
-    const data = await api.post<AuthResponse>('/auth/login', { login: username, password });
+  const login = useCallback(async (username: string, password: string, otp?: string) => {
+    const data = await api.post<AuthResponse>('/auth/login', { login: username, password, otp });
     localStorage.setItem('accessToken', data.accessToken);
     localStorage.setItem('refreshToken', data.refreshToken);
     localStorage.setItem('user', JSON.stringify(data.user));

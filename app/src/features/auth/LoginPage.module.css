@@ -274,6 +274,7 @@
 .signupLink a { color: var(--tlink); font-weight: 600; }
 
 .appLinks {
+  flex-wrap: wrap;
   text-align: center;
   background: var(--card);
   border: 1px solid var(--border);

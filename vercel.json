@@ -12,6 +12,16 @@
       "source": "/help",
       "destination": "/support",
       "permanent": true
+    },
+    {
+      "source": "/donate",
+      "destination": "/supporters",
+      "permanent": true
+    },
+    {
+      "source": "/verified",
+      "destination": "/about",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -40,12 +50,8 @@
       "destination": "/fediverse.html"
     },
     {
-      "source": "/donate",
-      "destination": "/donate.html"
-    },
-    {
-      "source": "/verified",
-      "destination": "/verified.html"
+      "source": "/supporters",
+      "destination": "/supporters.html"
     },
     {
       "source": "/child-safety",

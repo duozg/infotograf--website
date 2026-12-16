@@ -10,8 +10,8 @@
   --bg-input-dark: #353334;
   --bg-elevated-dark: #363435;
   --text-primary-dark: #e8e6e7;
-  --text-secondary-dark: #8a8889;
-  --text-tertiary-dark: #666565;
+  --text-secondary-dark: #9a9899; /* 5:1 on cards (was 4:1) */
+  --text-tertiary-dark: #969495; /* also readable on dark cards */
   --text-link-dark: #6a9fd4;
   --border-primary-dark: #484647;
   --border-secondary-dark: #4e4c4d;
@@ -30,8 +30,8 @@
   --bg-card-light: #ffffff;
   --bg-input-light: #f5f5f5;
   --text-primary-light: #333333;
-  --text-secondary-light: #999999;
-  --text-tertiary-light: #bbbbbb;
+  --text-secondary-light: #5f5c5d; /* 5.7:1 on the paper (was #999, 2.4:1) */
+  --text-tertiary-light: #6f6c6d; /* 4.5:1 (was #bbb) */
   --text-link-light: #3b6994;
   --border-primary-light: #d4d4d4;
   --border-secondary-light: #cccccc;
@@ -56,6 +56,22 @@
 }
 
 
+/* The public pages follow the phone's appearance. Dark sections keep their own chrome. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-app-light: var(--bg-app-dark);
+    --bg-card-light: var(--bg-card-dark);
+    --bg-input-light: var(--bg-input-dark);
+    --text-primary-light: var(--text-primary-dark);
+    --text-secondary-light: var(--text-secondary-dark);
+    --text-tertiary-light: var(--text-tertiary-dark);
+    --text-link-light: var(--text-link-dark);
+    --border-primary-light: var(--border-primary-dark);
+    --border-secondary-light: var(--border-secondary-dark);
+  }
+}
+
 /* ─── Reset ────────────────────────────────────────────── */
 
 *, *::before, *::after {
@@ -66,6 +82,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 12px);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -199,6 +216,17 @@ body {
 .hero-cta--secondary {
   background: linear-gradient(to bottom, #444, #2a2a2a);
   border-color: #555;
+}
+
+/* A store that isn't open yet: looks like a button, isn't one. */
+.hero-cta--soon {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.hero-cta--soon:hover {
+  opacity: 0.75;
+  transform: none;
 }
 
 .hero-cta:hover {
@@ -360,7 +388,7 @@ body {
   max-width: var(--content-max-width);
   margin: 24px auto 0;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.65);
   text-align: center;
 }
 
@@ -416,7 +444,7 @@ body {
 .content-body p {
   font-size: 15px;
   font-weight: 300;
-  color: #666666;
+  color: var(--text-secondary-light);
   margin-bottom: 16px;
   line-height: 1.7;
 }
@@ -425,7 +453,7 @@ body {
 .content-body ol {
   font-size: 15px;
   font-weight: 300;
-  color: #666666;
+  color: var(--text-secondary-light);
   margin-bottom: 16px;
   padding-left: 24px;
   line-height: 1.7;
@@ -440,6 +468,14 @@ body {
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
+}
+
+.content-body p a,
+.content-body li a,
+.about-also .faq-answer a {
+  color: var(--text-link-light);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .content-body a:hover {
@@ -459,7 +495,7 @@ body {
 }
 
 .contact-card p {
-  color: var(--text-secondary-dark);
+  color: var(--text-secondary-light);
 }
 
 .contact-email {
@@ -519,7 +555,7 @@ body {
 .faq-item .faq-answer p {
   font-size: 15px;
   font-weight: 300;
-  color: #666666;
+  color: var(--text-secondary-light);
   line-height: 1.7;
   margin-bottom: 0;
 }
@@ -702,9 +738,16 @@ body {
 }
 
 
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -920,7 +963,7 @@ body {
 .fedi-prose p {
   font-size: 16px;
   font-weight: 300;
-  color: #666666;
+  color: var(--text-secondary-light);
   line-height: 1.8;
   margin-bottom: 20px;
 }
@@ -1067,7 +1110,7 @@ body {
 .fedi-step-content p {
   font-size: 15px;
   font-weight: 300;
-  color: #666666;
+  color: var(--text-secondary-light);
   line-height: 1.7;
 }
 
@@ -1193,7 +1236,7 @@ body {
 .fedi-journal-content p {
   font-size: 15px;
   font-weight: 300;
-  color: #666666;
+  color: var(--text-secondary-light);
   line-height: 1.8;
 }
 
@@ -1376,11 +1419,22 @@ body {
 }
 
 
+/* Keep all five public links visible beside or below the wordmark. */
+@media (max-width: 480px) {
+  :root { --nav-height: 76px; }
+  .nav-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .nav-links { width: 100%; justify-content: space-between; gap: 8px; }
+  .nav-links a { display: inline-block; padding: 2px 0; }
+}
+
 /* ─── Guides (/guides): a picture beside short numbered steps ─── */
-.guides-toc { line-height: 2; }
+.guides-toc { margin-bottom: 16px; font-size: 15px; line-height: 2; }
 .guide { display: flex; gap: 28px; align-items: flex-start; padding: 28px 0; border-top: 1px solid var(--border-primary-light); }
 .guide:first-of-type { border-top: 0; }
-.guide-shot { width: 180px; flex-shrink: 0; border-radius: 20px; border: 3px solid var(--border-primary-light); }
+/* Photos come as <picture> (WebP + JPEG); the wrapper takes no space, so the img is laid out as before. */
+picture { display: contents; }
+
+.guide-shot { width: 180px; height: auto; flex-shrink: 0; border-radius: 20px; border: 3px solid var(--border-primary-light); }
 .guide-text { min-width: 0; flex: 1; }
 .guide-text h2 { margin-top: 0; }
 .guide-text ol { padding-left: 22px; }

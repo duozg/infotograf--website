@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import styles from './LoginPage.module.css';
+import { ApiError } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { AppFooter } from '../../components/AppFooter';
 
@@ -41,6 +42,7 @@ export function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [otp, setOtp] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
@@ -49,14 +51,15 @@ export function LoginPage() {
     setError('');
     setLoading(true);
     try {
-      await login(username.trim(), password);
+      await login(username.trim(), password, otp ?? undefined);
       navigate('/', { replace: true });
     } catch (err) {
+      if (err instanceof ApiError && err.code === 'otpRequired') setOtp('');
       setError(err instanceof Error ? err.message : 'Login failed. Please try again.');
     } finally {
       setLoading(false);
     }
-  }, [username, password, login, navigate]);
+  }, [username, password, otp, login, navigate]);
 
   return (
     <div className={styles.page}>
@@ -109,14 +112,16 @@ export function LoginPage() {
             </div>
 
             <form className={styles.form} onSubmit={handleSubmit} noValidate>
-              {error && <div className={styles.error}>{error}</div>}
+              {error && <div role="alert" className={styles.error}>{error}</div>}
 
               <input
                 className={styles.input}
                 type="text"
                 placeholder="Username"
+                autoComplete="username"
+                aria-label="Username"
                 value={username}
-                onChange={e => setUsername(e.target.value)}
+                onChange={e => { setUsername(e.target.value); setOtp(null); }}
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
@@ -127,15 +132,32 @@ export function LoginPage() {
                 className={styles.input}
                 type="password"
                 placeholder="Password"
+                autoComplete="current-password"
+                aria-label="Password"
                 value={password}
-                onChange={e => setPassword(e.target.value)}
+                onChange={e => { setPassword(e.target.value); setOtp(null); }}
                 disabled={loading}
               />
+
+              {otp !== null && (
+                <input
+                  className={styles.input}
+                  aria-label="Authenticator code"
+                  placeholder="6-digit authenticator code"
+                  autoComplete="one-time-code"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={otp}
+                  onChange={e => setOtp(e.target.value)}
+                  disabled={loading}
+                  autoFocus
+                />
+              )}
 
               <button
                 className={styles.submitBtn}
                 type="submit"
-                disabled={loading || !username.trim() || !password}
+                disabled={loading || !username.trim() || !password || (otp !== null && otp.length !== 6)}
               >
                 {loading ? 'Logging in…' : 'Log In'}
               </button>
@@ -157,14 +179,7 @@ export function LoginPage() {
             >
               App Store
             </a>
-            <a
-              href="https://play.google.com/apps/testing/com.infotograf.android"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.storeBtn}
-            >
-              Google Play
-            </a>
+            <span>Coming soon to Google Play</span>
           </div>
         </div>
       </div>

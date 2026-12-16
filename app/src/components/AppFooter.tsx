@@ -17,7 +17,7 @@ export function AppFooter() {
         <span className={styles.dot}>·</span>
         <a href="/child-safety" className={styles.link}>Child Safety</a>
         <span className={styles.dot}>·</span>
-        <a href="/fediverse" className={styles.link}>Fediverse</a>
+        <a href="/supporters" className={styles.link}>Supporter</a>
       </nav>
       <p className={styles.copy}>© {new Date().getFullYear()} Infotograf</p>
     </footer>

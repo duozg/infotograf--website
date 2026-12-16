@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import styles from './MessagesPage.module.css';
 import { Avatar } from '../../components/Avatar';
 import { api, parsePaginated } from '../../api/client';
-import { Conversation, Message, User } from '../../models';
+import { Conversation, Message, User, conversationHeading } from '../../models';
 import { timeAgo } from '../../utils/timeAgo';
 import { imageUrl } from '../../utils/imageUrl';
 import { useAuth } from '../../context/AuthContext';
@@ -219,16 +219,20 @@ export function MessagesPage() {
     } catch {}
   }, []);
 
-  const handleDeleteConversation = useCallback(async (convId: string) => {
-    if (!window.confirm('Delete this conversation?\n\nThis only removes it from your inbox — the other person will still have their copy.')) return;
-    setConversations(prev => prev.filter(c => c.id !== convId));
-    if (activeConversation?.id === convId) setActiveConversation(null);
+  const handleDeleteConversation = async (conv: Conversation) => {
+    const prompt = conv.isGroup ? 'Leave this group chat?' : 'Delete this conversation for both people?';
+    if (!window.confirm(prompt)) return;
+    setDeletingConvId(conv.id);
     try {
-      await api.delete(`/conversations/${convId}`);
+      await api.delete(`/conversations/${conv.id}`);
+      setConversations(prev => prev.filter(c => c.id !== conv.id));
+      setActiveConversation(current => current?.id === conv.id ? null : current);
     } catch {
-      // ignore
+      window.alert(conv.isGroup ? 'Could not leave the group. Please try again.' : 'Could not delete the conversation. Please try again.');
+    } finally {
+      setDeletingConvId(null);
     }
-  }, [activeConversation]);
+  };
 
   const handleSend = useCallback(async () => {
     if (!activeConversation || !text.trim() || sending) return;
@@ -298,11 +302,14 @@ export function MessagesPage() {
   }, [activeConversation, user?.id]);
 
   const handleDeleteMessage = useCallback(async (msgId: string) => {
-    if (!window.confirm('Unsend this message?\n\nThis only removes it from your side — the other person may still see it.')) return;
-    setMessages(prev => prev.filter(m => m.id !== msgId));
+    if (!window.confirm('Unsend this message for everyone in the conversation?')) return;
+    if (!activeConversation) return;
     try {
-      await api.delete(`/conversations/${activeConversation!.id}/messages/${msgId}`);
-    } catch {}
+      await api.delete(`/conversations/${activeConversation.id}/messages/${msgId}`);
+      setMessages(prev => prev.filter(m => m.id !== msgId));
+    } catch {
+      window.alert('Could not unsend the message. Please try again.');
+    }
   }, [activeConversation]);
 
   const handleReact = useCallback(async (msgId: string, emoji: string) => {
@@ -366,12 +373,7 @@ export function MessagesPage() {
     }
   }, [activeConversation, audioBlob, user?.id]);
 
-  const getOtherMember = (conv: Conversation) => {
-    if (!user) return conv.members[0];
-    return conv.members.find(m => m.id !== user.id) || conv.members[0];
-  };
-
-  const otherMember = activeConversation ? getOtherMember(activeConversation) : null;
+  const { title, person } = activeConversation ? conversationHeading(activeConversation, user?.id) : { title: '' };
 
   const groupedMessages = messages.reduce<{ date: string; msgs: Message[] }[]>((groups, msg) => {
     const date = new Date(msg.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -415,7 +417,7 @@ export function MessagesPage() {
             </div>
           )}
           {conversations.map(conv => {
-            const other = getOtherMember(conv);
+            const { title, person } = conversationHeading(conv, user?.id);
             const unread = conv.unreadCount || 0;
             const lastMsg = conv.lastMessage;
             let preview = '';
@@ -432,9 +434,9 @@ export function MessagesPage() {
                 className={`${styles.convItem} ${unread > 0 ? styles.unreadItem : ''} ${isActive ? styles.activeItem : ''}`}
                 onClick={() => setActiveConversation(conv)}
               >
-                <Avatar src={other?.avatarUrl} username={other?.username} size="md" />
+                <Avatar src={person?.avatarUrl} username={title} size="md" />
                 <div className={styles.convInfo}>
-                  <div className={styles.convName}>{other?.username || 'Unknown'}</div>
+                  <div className={styles.convName}>{title}</div>
                   {preview && <div className={styles.convPreview}>{preview}</div>}
                 </div>
                 <div className={styles.convMeta}>
@@ -446,9 +448,10 @@ export function MessagesPage() {
                   )}
                   <button
                     className={styles.deleteConvBtn}
-                    onClick={e => { e.stopPropagation(); handleDeleteConversation(conv.id); }}
-                    aria-label="Delete conversation"
-                    title="Delete"
+                    onClick={e => { e.stopPropagation(); handleDeleteConversation(conv); }}
+                    disabled={deletingConvId === conv.id}
+                    aria-label={conv.isGroup ? 'Leave group' : 'Delete conversation'}
+                    title={conv.isGroup ? 'Leave group' : 'Delete'}
                   >×</button>
                 </div>
               </div>
@@ -480,15 +483,15 @@ export function MessagesPage() {
               </button>
               <div
                 className={styles.chatHeaderInfo}
-                onClick={() => navigate(`/profile/${otherMember?.username}`)}
+                onClick={person ? () => navigate(`/profile/${person.username}`) : undefined}
               >
-                <Avatar src={otherMember?.avatarUrl} username={otherMember?.username} size="md" />
+                <Avatar src={person?.avatarUrl} username={title} size="md" />
                 <div>
-                  <div className={styles.chatHeaderName}>{otherMember?.username}</div>
+                  <div className={styles.chatHeaderName}>{title}</div>
                   {isOtherUserTyping && (
                     <div className={styles.typingStatus}>typing…</div>
                   )}
-                  {isOtherUserOnline && !isOtherUserTyping && (
+                  {!activeConversation.isGroup && isOtherUserOnline && !isOtherUserTyping && (
                     <div className={styles.presenceStatus}>Active now</div>
                   )}
                 </div>
@@ -505,6 +508,7 @@ export function MessagesPage() {
                   </div>
                   {group.msgs.map(msg => {
                     const isMine = msg.senderId === user?.id;
+                    const sender = activeConversation.members.find(member => member.id === msg.senderId);
                     const imgSrc = imageUrl(msg.imageUrl);
                     const sharedPostId = parseSharedPostId(msg.body);
                     const hasAudio = !msg.body && !msg.imageUrl && msg.audioUrl;
@@ -517,9 +521,10 @@ export function MessagesPage() {
                         onMouseLeave={() => setReactingToMsgId(null)}
                       >
                         {!isMine && (
-                          <Avatar src={otherMember?.avatarUrl} username={otherMember?.username} size="sm" />
+                          <Avatar src={sender?.avatarUrl} username={sender?.username} size="sm" />
                         )}
                         <div className={`${styles.bubbleCol} ${isMine ? styles.mine : styles.theirs}`}>
+                          {activeConversation.isGroup && !isMine && <small>{sender?.username || 'Former member'}</small>}
                           {msg.replyTo && (
                             <div className={styles.replyPreview}>
                               {msg.replyTo.body === '[heart]' ? '❤️' : parseSharedPostId(msg.replyTo.body) ? 'Shared a post' : (msg.replyTo.body || 'Photo')}
@@ -608,7 +613,7 @@ export function MessagesPage() {
               {/* Typing indicator bubble */}
               {isOtherUserTyping && (
                 <div className={`${styles.bubbleWrapper} ${styles.theirs}`}>
-                  <Avatar src={otherMember?.avatarUrl} username={otherMember?.username} size="sm" />
+                  <Avatar src={person?.avatarUrl} username={title} size="sm" />
                   <div className={`${styles.bubble} ${styles.theirs} ${styles.typingBubble}`}>
                     <span className={styles.typingDot} />
                     <span className={styles.typingDot} />
