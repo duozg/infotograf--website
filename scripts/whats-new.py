@@ -45,6 +45,9 @@ head = template[:template.index("  <!-- Page Header -->")]
 foot = template[template.index("  <!-- Footer -->"):]
 head = head.replace("<title>Safety — Infotograf</title>", "<title>What&rsquo;s new — Infotograf</title>")
 head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="What changed in each version of Infotograf.">', head)
+# The Safety page's own link and share tags don't belong here; scripts/heads.py adds this page's.
+head = re.sub(r'\n  <link rel="canonical"[^>]*>', '', head)
+head = re.sub(r'\n  <meta (property="og:[a-z_]+"|name="twitter:card")[^>]*>', '', head)
 head = head.replace('<a href="/safety" class="nav-link-active">', '<a href="/safety">').replace('<a href="/whats-new">', '<a href="/whats-new" class="nav-link-active">')
 body = "\n\n".join(render(open(f).read()) for f in files)
 page = head + f'''  <!-- Page Header -->
