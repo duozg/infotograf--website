@@ -41,7 +41,7 @@ const APP_STORE_ID = "6761331537";
 const GET_APP_URL = "https://infotograf.com/about#get-the-app";
 
 /** One small page for a shared post or Hangout: preview tags, the photo, "Open in Infotograf" and store buttons. */
-function sharePage(p: { path: string; title: string; text: string; image: string; owner: string }): string {
+function sharePage(p: { path: string; title: string; text: string; image: string; owner: string; index?: boolean }): string {
   const link = `https://infotograf.com${p.path}`;
   const t = escapeHtml(p.title), d = escapeHtml(p.text), img = escapeHtml(p.image);
   const androidOpen = `intent://infotograf.com${p.path}#Intent;scheme=https;package=com.infotograf.android;S.browser_fallback_url=${encodeURIComponent(GET_APP_URL)};end`;
@@ -51,7 +51,7 @@ function sharePage(p: { path: string; title: string; text: string; image: string
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${t}</title>
-  <meta name="robots" content="noindex">
+  ${p.index ? "" : `<meta name="robots" content="noindex">`}
   <meta name="description" content="${d}">
   <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}, app-argument=${escapeHtml(link)}">
   <meta property="og:site_name" content="Infotograf">
@@ -127,6 +127,7 @@ export default async function middleware(request: Request): Promise<Response | u
           displayName?: string;
           bio?: string;
           avatarUrl?: string;
+          inSearch?: boolean; // the owner opted in and has 3+ public photos (noiscut specs/profile-search.md)
         };
 
         const displayName = profile.displayName || profile.username || username;
@@ -144,7 +145,7 @@ export default async function middleware(request: Request): Promise<Response | u
 <head>
   <meta charset="utf-8" />
   <title>@${escapeHtml(username)} on Infotograf</title>
-  <meta name="robots" content="noindex" />
+  ${profile.inSearch ? "" : `<meta name="robots" content="noindex" />`}
   <meta property="og:title" content="@${escapeHtml(username)} on Infotograf" />
   <meta property="og:description" content="${escapeHtml(bio)}" />
   <meta property="og:image" content="${escapeHtml(avatarUrl)}" />
@@ -193,13 +194,15 @@ export default async function middleware(request: Request): Promise<Response | u
     let text = "You're invited to a live Hangout. Open it in the app to join.";
     let image = "";
     let owner = "";
+    let index = false; // Hangout invites never; a photo only when its owner is in search
     if (postMatch) {
       title = "This photo isn't available";
       text = "It may be private or deleted.";
       try {
         const res = await fetch(`${RAILWAY_BASE}/api/posts/${postMatch[1]}`, { headers: { Accept: "application/json" } });
         if (res.ok) {
-          const post = (await res.json()) as { username?: string; caption?: string | null; imageUrl?: string; thumbnailUrl?: string };
+          const post = (await res.json()) as { username?: string; caption?: string | null; imageUrl?: string; thumbnailUrl?: string; inSearch?: boolean };
+          index = post.inSearch === true;
           owner = post.username ?? "";
           title = owner ? `@${owner} on Infotograf` : "A photo on Infotograf";
           text = (post.caption ?? "").slice(0, 300) || "A photo on Infotograf";
@@ -208,7 +211,7 @@ export default async function middleware(request: Request): Promise<Response | u
         }
       } catch { /* show the "isn't available" page */ }
     }
-    return new Response(sharePage({ path, title, text, image, owner }), {
+    return new Response(sharePage({ path, title, text, image, owner, index }), {
       status: 200,
       headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" },
     });
