@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://infotograf.com/about</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://infotograf.com/guides</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://infotograf.com/guides</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://infotograf.com/guides/photos</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://infotograf.com/guides/hangouts</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://infotograf.com/guides/games</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://infotograf.com/guides/learning</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://infotograf.com/guides/music</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://infotograf.com/guides/calm-and-safety</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://infotograf.com/supporters</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://infotograf.com/safety</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://infotograf.com/whats-new</loc><lastmod>2026-12-17</lastmod></url>

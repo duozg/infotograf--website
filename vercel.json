@@ -70,6 +70,10 @@
       "destination": "/guides.html"
     },
     {
+      "source": "/guides/:topic",
+      "destination": "/guides/:topic.html"
+    },
+    {
       "source": "/safety",
       "destination": "/safety.html"
     },
