@@ -51,6 +51,7 @@ function sharePage(p: { path: string; title: string; text: string; image: string
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${t}</title>
+  <meta name="robots" content="noindex">
   <meta name="description" content="${d}">
   <meta name="apple-itunes-app" content="app-id=${APP_STORE_ID}, app-argument=${escapeHtml(link)}">
   <meta property="og:site_name" content="Infotograf">
@@ -143,6 +144,7 @@ export default async function middleware(request: Request): Promise<Response | u
 <head>
   <meta charset="utf-8" />
   <title>@${escapeHtml(username)} on Infotograf</title>
+  <meta name="robots" content="noindex" />
   <meta property="og:title" content="@${escapeHtml(username)} on Infotograf" />
   <meta property="og:description" content="${escapeHtml(bio)}" />
   <meta property="og:image" content="${escapeHtml(avatarUrl)}" />
