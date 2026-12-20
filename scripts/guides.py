@@ -70,7 +70,7 @@ PAGES = {
       "Give the room a title and pick a kind. For a room just for the people you follow, switch on <b>Friends only</b>.",
       "Tap <b>Go Live</b>. To meet later, switch on <b>Start later</b>, pick a time and tap <b>Schedule</b> instead.",
       "People join in the audience. When someone raises a hand, open <b>Hands</b> to invite them on stage."],
-      "You must be 18 or over to join or host a Hangout.", shot("new-hangout", "The New Hangout screen"))
+      "You must be 18 or over to join or host a Hangout.", shot("new-hangout-language", "The New Hangout screen with Language and Spanish chosen"))
    + section("In the room", [
       "Tap a speaker to set how loud they are for you, or mute them just for you. Nobody else is told.",
       "Turn on your camera: up to two cameras show at once. Open <b>⋯ › Me</b> for your sound and captions.",
@@ -98,30 +98,37 @@ PAGES = {
       "Play the five rounds. Place events in order, estimate a number, identify a photo and judge two Fact or Fib statements.",
       "Your result card shows a square for each round and your streak. Tap <b>Share my result</b> to share your score without giving away the answers."],
       "Everyone gets the same five rounds. A new set arrives at midnight UK time.",
-      shot("closeenough", "Close Enough: guesses on a wooden ruler and the true value"))
+      shot("daily5-result", "A Daily 5 result card: 21 of 25, a square for each round and a streak"))
    + faq([
       ("Are the games free?", "Yes. The starter room games and Daily 5 are free."),
       ("Does sharing my Daily 5 spoil it for friends?", "No. The card shows your score and squares, never the answers.")]),
   related=["hangouts", "learning"]),
 
  "learning": dict(
-  title="Study with friends: a shared focus timer, a word book and debates",
+  title="Study and swap languages with friends: focus timer, word book, debates",
   h1="Learning together",
-  intro="Look words up mid-conversation, keep them in your Word book, and study or debate in a room.",
-  desc="How to learn with friends in Infotograf: Look up and the Word book, Study rooms with a shared 25/5 or 50/10 focus timer, the Debate table and Q&amp;A.",
+  intro="Look words up mid-conversation, keep them in your Word book, study, debate or swap languages in a room.",
+  desc="How to learn with friends in Infotograf: Look up and the Word book, Study rooms with a shared 25/5 or 50/10 focus timer, the Debate table, Q&amp;A and timed language exchange in Language rooms.",
   body=section("Look up and the Word book", [
       "In a room, open <b>Tools</b> and choose <b>Look up</b>, or tap a word in a chat or caption.",
       "Read the meaning and listen to the pronunciation.",
       "Save the word to your <b>Word book</b>: each word, its meaning, how it sounds and the sentence you found it in. Word cards due for review show under <b>Your day</b>."],
-      pic=shot("lookup", "Look up showing the word aurora"))
+      pic=shot("lookup-card", "Look up showing the word serendipity, with its sound and meaning"))
    + section("Study timer", [
       "Start a <b>Study</b> room. The host or a moderator can start the focus timer on the stage.",
       "Choose <b>25 / 5</b> for 25 minutes of focus and a five-minute break, or <b>50 / 10</b> for a longer session.",
-      "Follow the shared clock. Your focus minutes add up each day, with a streak."])
+      "Follow the shared clock. Your focus minutes add up each day, with a streak."],
+      pic=shot("study-timer", "A Study room with the shared focus timer"))
    + section("Debate and Q&amp;A", [
       "Start a <b>Debate</b> room. Points for and against the motion sit as cards on the debate table.",
       "Each speaker can get private feedback (clear, evidence, respectful) that only they see.",
-      "In any room, open <b>Q&amp;A</b> to ask a question and vote up the ones the room should answer next."])
+      "In any room, open <b>Q&amp;A</b> to ask a question and vote up the ones the room should answer next."],
+      pic=shot("debate-table", "The debate table with points for and against"))
+   + section("Language exchange", [
+      "Start a <b>Language</b> room and pick the language you practise, for example Spanish.",
+      "As host, open <b>Room settings</b> and choose <b>Spanish ⇄ English</b>, 5, 10 or 15 minutes each.",
+      "The bar under the title shows whose turn it is (&ldquo;Spanish now · English in 9:48&rdquo;). At each switch every phone buzzes, and the talk time for each language turns amber when one side is getting less."],
+      pic=shot("language-exchange", "A Language room with the exchange bar: Spanish now, English next"))
    + faq([
       ("Can I find my words later?", "Yes. Open the Word book from Settings, or review your word cards from <b>Your day</b>.")]),
   related=["hangouts", "games"]),
@@ -135,7 +142,8 @@ PAGES = {
       "Start a <b>Music</b> room. Open the music controls on the stage or from <b>Tools</b> to find the tuner.",
       "Open <b>My songs</b>, choose <b>New song</b> and paste your lyrics with the chords above the words. Check the lines and save.",
       "Tap <b>Share</b> on the song to put the sheet on everyone&rsquo;s screen. Choose <b>I play</b> for chords or <b>I sing</b> for larger lyrics.",
-      "With your microphone on, tap <b>Follow me</b> on the song you shared. Play the first chords and the sheet moves with you."])
+      "With your microphone on, tap <b>Follow me</b> on the song you shared. Play the first chords and the sheet moves with you."],
+      pic=shot("song-sheet", "A song sheet with chords above the words"))
    + section("Tune and practise", [
       "Pluck a string: a big arrow says tighten or loosen, and it turns green when you&rsquo;re in tune. A slack string is still recognised.",
       "The host can pick the room&rsquo;s A (440, 442 or 432) and everyone&rsquo;s tuner follows.",
@@ -155,7 +163,8 @@ PAGES = {
       "In <b>Settings</b>, under <b>Privacy &amp; Safety</b>, open <b>Hidden Words</b>. Add words you want hidden in comments on your posts.",
       "Open <b>Limits</b> to stop people who don&rsquo;t follow you from commenting or starting a chat for 1, 3 or 7 days.",
       "For a break from notifications, open <b>Settings › Notifications › Quiet hours</b> and choose a start and end time."],
-      "After quiet hours you get one summary of what you missed.")
+      "After quiet hours you get one summary of what you missed.",
+      shot("hidden-words", "Hidden Words with spoiler, crypto and giveaway hidden"))
    + section("Staying safe", [
       "Make your account private in <b>Settings</b> to approve each new follower.",
       "Open <b>Requests</b> in Direct to review messages from people you don&rsquo;t follow.",
