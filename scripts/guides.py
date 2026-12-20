@@ -49,7 +49,7 @@ PAGES = {
       "Open the camera from your <b>Feed</b>. Take a photo or choose one from your library.",
       "Pick a filter and slide its strength from subtle to full. Open <b>Adjust</b> for brightness, contrast, warmth and saturation, to straighten the photo or crop it to a square.",
       "Add a caption and alt text (read out by VoiceOver and TalkBack), then share. Tap the fingerprint below the photo to see its <b>Photo DNA</b>."],
-      "Only you can see your photo&rsquo;s exact location in Photo DNA.", shot("post", "A photo post with likes and a song"))
+      "Only you can see your photo&rsquo;s exact location in Photo DNA.", shot("feed", "The feed in time order, with a bubble saying how far back you are"))
    + section("Direct and group chats", [
       "In <b>Direct</b>, tap <b>New message</b>. Send photos and voice notes to one person.",
       "For a group, switch on <b>New group</b>, give it a name and pick at least two people you follow who also follow you.",
@@ -99,6 +99,16 @@ PAGES = {
       "Your result card shows a square for each round and your streak. Tap <b>Share my result</b> to share your score without giving away the answers."],
       "Everyone gets the same five rounds. A new set arrives at midnight UK time.",
       shot("daily5-result", "A Daily 5 result card: 21 of 25, a square for each round and a streak"))
+   + section("Fact or Fib", [
+      "Start <b>Fact or Fib</b> from <b>Games</b> in a room. A statement appears: is it true or made up?",
+      "Talk it over, then pick <b>Fact</b> or <b>Fib</b>. Bonus points for streaks and for being right when most of the room was wrong.",
+      "After the reveal you see why, and how the room split."],
+      pic=shot("factfib-dark", "A Fact or Fib reveal: Fact, with how the room split"))
+   + section("Game night", [
+      "Play a few games in a row in the same room.",
+      "The results card keeps the evening&rsquo;s wins and lists the games you haven&rsquo;t played yet.",
+      "Tap <b>Next game</b> to keep going, or <b>Play again</b>."],
+      pic=shot("gamenight-dark", "A game night results card with the evening's wins and the games not played yet"))
    + faq([
       ("Are the games free?", "Yes. The starter room games and Daily 5 are free."),
       ("Does sharing my Daily 5 spoil it for friends?", "No. The card shows your score and squares, never the answers.")]),
