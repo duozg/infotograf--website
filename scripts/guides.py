@@ -92,7 +92,7 @@ PAGES = {
       "Pick a game and its options, then start it. The bar tells everyone on stage what to do next.",
       "Check the results and tonight&rsquo;s wins. Tap <b>Next game</b> to keep playing."],
       "Room games include Sketch It, Odd One Out and Name &rsquo;Em All. The Curiosity Pack adds In Order, Close Enough, Zoom Out and Word Trail.",
-      shot("inorder", "In Order cards on the timeline"))
+      shot("sketch-draw", "Sketch It: drawing a castle, with colours and brushes, while the room guesses"))
    + section("Daily 5", [
       "Open the <b>Hangout</b> tab. Under <b>Your day</b>, tap <b>Daily 5</b>.",
       "Play the five rounds. Place events in order, estimate a number, identify a photo and judge two Fact or Fib statements.",
@@ -218,7 +218,7 @@ for slug, p in PAGES.items():
   <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <link rel="stylesheet" href="/css/style.css?v=8">
+  <link rel="stylesheet" href="/css/style.css?v=9">
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
    {{"@type":"ListItem","position":1,"name":"Guides","item":"{SITE}/guides"}},
