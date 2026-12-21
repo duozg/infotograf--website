@@ -24,8 +24,13 @@ def slug(text):
 
 def render(md, newest):
     """One version as a fold-out section (plan B3): the newest open, older ones folded, with its section names on top."""
-    out, in_list, title, soon, sections, ver = [], False, "", False, [], ""
+    out, in_list, title, soon, sections, ver, skip = [], False, "", False, [], "", False
     for line in md.splitlines():
+        if line.startswith("## "):
+            # "Store text (paste as is)" is for App Store Connect, not for the public page.
+            skip = line[3:].strip().lower().startswith("store text")
+            if skip and in_list: out.append("      </ul>"); in_list = False
+        if skip: continue
         if line.startswith("# "):
             title = line[2:].strip()
             soon = "(in progress)" in title
@@ -71,6 +76,7 @@ page = head + f'''  <!-- Page Header -->
 
 {body}
 
+    <p class="page-next">Questions? <a href="/support">Help</a> &middot; <a href="/guides">Read the guides</a> &middot; <a href="/about#get-the-app">Get Infotograf</a></p>
   </div>
   </main>
 

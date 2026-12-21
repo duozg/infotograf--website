@@ -1452,3 +1452,6 @@ picture { display: contents; }
 .in-short h2 { margin: 0 0 6px; font-size: 18px; }
 .in-short ul { margin: 0; padding-left: 20px; }
 .in-short li { margin: 0 0 8px; }
+
+/* ─── One clear next step at the end of a page (plan B6) ─── */
+.page-next { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border-primary-light); color: var(--text-secondary-light); font-size: 15px; }
