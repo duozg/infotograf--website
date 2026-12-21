@@ -144,6 +144,14 @@
   color: var(--text-secondary-dark);
 }
 
+.about-feature-link {
+  color: var(--text-link-light);
+  font-size: 15px;
+  text-underline-offset: 3px;
+}
+
+.about-feature--dark .about-feature-link { color: var(--text-link-dark); }
+
 .about-feature-desc em {
   font-style: italic;
   color: var(--text-primary-light);
@@ -330,7 +338,7 @@
   height: 280px;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 0 0 4px rgba(124, 111, 255, 0.25), 0 16px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 1px var(--border-primary-dark), 0 16px 48px rgba(0, 0, 0, 0.4);
 }
 
 .about-support-photo img {
@@ -360,8 +368,9 @@
   align-items: center;
   gap: 8px;
   padding: 14px 28px;
-  background: #7c6fff;
-  border-radius: 8px;
+  background: linear-gradient(var(--cta-gradient-top), var(--cta-gradient-bottom));
+  border: 1px solid var(--cta-border);
+  border-radius: var(--radius-button);
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
@@ -605,3 +614,8 @@
   .about-hero-phones .about-hero-phone--middle { width: 34%; max-width: 170px; }
   .about-also { padding-top: 56px; padding-bottom: 56px; }
 }
+
+/* Questions: short answers, tap to open (uses .faq-item from style.css) */
+.about-faq { padding: 80px 24px; background: var(--bg-app-light); }
+.about-faq-inner { max-width: 720px; margin: 0 auto; }
+[data-theme="dark"] .about-faq { background: var(--bg-app-dark); }

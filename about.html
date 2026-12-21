@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Infotograf: photos and live rooms with friends</title>
+  <link rel="canonical" href="https://infotograf.com/about">
   <meta name="description" content="Photos and live rooms with friends. Talk, learn and play. No algorithm. Infotograf has a chronological photo feed, live voice rooms called Hangouts, games that teach you something, and tools for learning together.">
   <meta name="theme-color" content="#1c1a1b">
 
@@ -15,14 +16,26 @@
   <meta property="og:url" content="https://infotograf.com/about">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Georgia' font-style='italic'>i</text></svg>">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <!-- Mastodon verification & Fediverse author attribution -->
   <link rel="me" href="https://mastodon.social/@quentin97">
   <meta name="fediverse:creator" content="@quentin97@mastodon.social">
 
-  <link rel="stylesheet" href="/css/style.css?v=5">
-  <link rel="stylesheet" href="/css/about.css?v=4">
+  <link rel="stylesheet" href="/css/style.css?v=12">
+  <link rel="stylesheet" href="/css/about.css?v=7">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MobileApplication","name":"Infotograf","operatingSystem":"iOS, Android",
+   "applicationCategory":"SocialNetworkingApplication","description":"Photos and live rooms with friends. Talk, learn and play. No algorithm.",
+   "url":"https://infotograf.com/about","installUrl":"https://apps.apple.com/app/id6761331537",
+   "offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Infotograf","url":"https://infotograf.com",
+   "logo":"https://infotograf.com/images/icons/apple-touch-icon.png","sameAs":["https://apps.apple.com/app/id6761331537"]}
+  </script>
 </head>
 <body>
 
@@ -34,14 +47,13 @@
         <li><a href="/about" class="nav-link-active">About</a></li>
         <li><a href="/guides">Guides</a></li>
         <li><a href="/safety">Safety</a></li>
-        <li><a href="/support">Support</a></li>
-        <li><a href="/whats-new">What&rsquo;s new</a></li>
-        <li><a href="/donate">Donate</a></li>
-        <li><a href="/login">Log in</a></li>
+        <li><a href="/support">Help</a></li>
+        <li><a href="/about#get-the-app">Get the app</a></li>
       </ul>
     </div>
   </nav>
 
+  <main>
   <!-- Hero: the one line, and three real screens -->
   <section class="about-hero">
     <p class="about-hero-byline">Photos &middot; Live rooms &middot; Games</p>
@@ -49,145 +61,156 @@
     <p class="about-hero-subtitle">Photos and live rooms with friends. Talk, learn and play. No algorithm.</p>
     <div class="hero-cta-group">
       <a href="https://apps.apple.com/app/id6761331537" class="hero-cta">Download on the App Store</a>
-      <a href="https://play.google.com/apps/testing/com.infotograf.android" class="hero-cta hero-cta--secondary">Get it on Google Play (Beta)</a>
+      <span class="hero-cta hero-cta--secondary hero-cta--soon" role="note">Google Play: coming soon</span>
     </div>
-    <div class="about-hero-phones" aria-hidden="false">
-      <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/lobby-live-dark.jpg" alt="The Hangout tab: your day and a friends-only room that's live now"></div>
-      <div class="about-phone-frame--small about-phone-frame--dark about-hero-phone--middle"><img src="/images/showcase/wordtrail-dark.jpg" alt="Word Trail in a room: the word WORM found, with a fact about worms"></div>
-      <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/zoomout-dark.jpg" alt="Zoom Out: the whole photo of a common starling after the round"></div>
-    </div>
-  </section>
-
-  <section class="about-feature about-feature--light">
-    <div class="about-feature-inner">
-      <div class="about-feature-phones">
-        <div class="about-phone-frame--small"><img src="/images/showcase/new-hangout.jpg" alt="Starting a hangout: pick a kind, Friends only, Go Live" loading="lazy"></div>
-        <div class="about-phone-frame--small"><img src="/images/showcase/stage.jpg" alt="Two people on stage in a hangout" loading="lazy"></div>
-      </div>
-      <div class="about-feature-text">
-        <span class="about-feature-label">Hangouts</span>
-        <h2 class="about-feature-heading">Start a room. Your friends drop in.</h2>
-        <p class="about-feature-desc">A Hangout is a live voice room. Pick what it&rsquo;s for: Chat, Music, Language, Gaming, Study or Debate. People join in the audience and raise a hand to speak.</p>
-        <ul class="about-feature-list">
-          <li>Friends only, or open to anyone</li>
-          <li>Schedule one for later</li>
-          <li>Hosts can mute, move or remove people</li>
-          <li>For people 18 and over; voice is live and never recorded by us</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="about-feature about-feature--dark">
-    <div class="about-feature-inner about-feature-inner--reverse">
-      <div class="about-feature-phones">
-        <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/factfib-dark.jpg" alt="Fact or Fib: the answer FACT, the room split 1 to 0 and the fact explained" loading="lazy"></div>
-        <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/gamenight-dark.jpg" alt="Results after a game, with tonight&rsquo;s wins" loading="lazy"></div>
-      </div>
-      <div class="about-feature-text">
-        <span class="about-feature-label about-feature-label--dark">Games</span>
-        <h2 class="about-feature-heading about-feature-heading--dark">Play a game in the room.</h2>
-        <p class="about-feature-desc about-feature-desc--dark">Start one from the room and everyone on stage plays. Each answer comes with a short fact, and the results keep score across the evening.</p>
-        <ul class="about-feature-list about-feature-list--dark">
-          <li>Fact or Fib, Name &rsquo;Em All, Sketch It, Hummingbird, Odd One Out</li>
-          <li>Game night: wins add up across games</li>
-          <li>The starter games are free</li>
-        </ul>
-      </div>
+    <div class="about-hero-phones">
+      <div class="about-phone-frame--small about-phone-frame--dark"><picture><source type="image/webp" srcset="/images/showcase/lobby-live-dark-300.webp 300w, /images/showcase/lobby-live-dark.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/lobby-live-dark.jpg" alt="The Hangout tab: your day and a friends-only room that's live now"></picture></div>
+      <div class="about-phone-frame--small about-phone-frame--dark about-hero-phone--middle"><picture><source type="image/webp" srcset="/images/showcase/wordtrail-dark-300.webp 300w, /images/showcase/wordtrail-dark.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img fetchpriority="high" width="554" height="1200" src="/images/showcase/wordtrail-dark.jpg" alt="Word Trail in a room: the word BOWL found, with a fact about bowls"></picture></div>
+      <div class="about-phone-frame--small about-phone-frame--dark"><picture><source type="image/webp" srcset="/images/showcase/zoomout-dark-300.webp 300w, /images/showcase/zoomout-dark.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/zoomout-dark.jpg" alt="Zoom Out: the whole photo of a wolf after a right guess"></picture></div>
     </div>
   </section>
 
   <section class="about-feature about-feature--light">
     <div class="about-feature-inner">
       <div class="about-feature-phones">
-        <div class="about-phone-frame--small"><img src="/images/showcase/inorder.jpg" alt="In Order: cards on a timeline, right ones green, wrong ones moved to where they belong" loading="lazy"></div>
-        <div class="about-phone-frame--small"><img src="/images/showcase/closeenough.jpg" alt="Close Enough: guesses on a wooden ruler and the true value" loading="lazy"></div>
-      </div>
-      <div class="about-feature-text">
-        <span class="about-feature-label">Curiosity Pack</span>
-        <h2 class="about-feature-heading">Games that teach you something.</h2>
-        <p class="about-feature-desc">In Order: put events in time. Close Enough: guess a number on the ruler. Zoom Out: name the photo as it pulls back. Word Trail: find the hidden words. Each of you holds a different clue, so you have to talk.</p>
-        <ul class="about-feature-list">
-          <li>Daily 5: five rounds a day, the same for everyone</li>
-          <li>A daily Word Trail board</li>
-          <li>Keep a streak and see how friends did</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="about-feature about-feature--dark">
-    <div class="about-feature-inner about-feature-inner--reverse">
-      <div class="about-feature-phones">
-        <div class="about-phone-frame--small about-phone-frame--dark"><img src="/images/showcase/lookup.jpg" alt="Look up: the word aurora with its pronunciation and meaning" loading="lazy"></div>
-      </div>
-      <div class="about-feature-text">
-        <span class="about-feature-label about-feature-label--dark">Learn while you talk</span>
-        <h2 class="about-feature-heading about-feature-heading--dark">Look it up without leaving the room.</h2>
-        <p class="about-feature-desc about-feature-desc--dark">Tap any word in the chat or a caption to see what it means and hear it said. Save it to your Word book and review it later.</p>
-        <ul class="about-feature-list about-feature-list--dark">
-          <li>Live captions, made on your phone</li>
-          <li>Translate messages and captions</li>
-          <li>Q&amp;A, a shared focus timer, chords and a tuner</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="about-feature about-feature--light">
-    <div class="about-feature-inner">
-      <div class="about-feature-phones">
-        <div class="about-phone-frame--small"><img src="/images/showcase/post.jpg" alt="A photo post: seven photos, a song, likes and comments" loading="lazy"></div>
+        <div class="about-phone-frame--small"><picture><source type="image/webp" srcset="/images/showcase/feed-300.webp 300w, /images/showcase/feed.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/feed.jpg" alt="The feed in time order, with a bubble saying how far back you are" loading="lazy"></picture></div>
       </div>
       <div class="about-feature-text">
         <span class="about-feature-label">Photos</span>
         <h2 class="about-feature-heading">Post photos. See your friends&rsquo; in order.</h2>
-        <p class="about-feature-desc">Your feed shows people you follow, newest first. No algorithm picks what you see, and no ads.</p>
-        <ul class="about-feature-list">
-          <li>Classic filters and carousels of up to 10 photos</li>
-          <li>Add a song or the sound of the moment</li>
-          <li>Photo DNA: the camera details behind a photo; the place stays private</li>
-          <li>Messages with photos and voice notes</li>
-        </ul>
+        <p class="about-feature-desc">Straighten a shot, dial back the filter and add alt text before it lands in your friends&rsquo; feeds, newest first.</p>
+        <a class="about-feature-link" href="/guides/photos">Photos and Photo DNA</a>
       </div>
     </div>
   </section>
 
-  <!-- Safety: short, with a link to the full page -->
   <section class="about-feature about-feature--dark">
-    <div class="about-feature-inner">
-      <div class="about-feature-text about-feature-text--wide">
-        <span class="about-feature-label about-feature-label--dark">Safety</span>
-        <h2 class="about-feature-heading about-feature-heading--dark">You decide who reaches you.</h2>
-        <ul class="about-feature-list about-feature-list--dark">
-          <li>Private account: you approve every follower</li>
-          <li>Messages from people you don&rsquo;t follow wait in Requests</li>
-          <li>Block, mute and report from any post, profile or room</li>
-          <li>See where you&rsquo;re logged in and log out any phone</li>
-          <li>Download your data or delete your account at any time</li>
-        </ul>
-        <p class="about-feature-desc about-feature-desc--dark"><a href="/safety">How we keep Infotograf safe</a></p>
+    <div class="about-feature-inner about-feature-inner--reverse">
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small"><picture><source type="image/webp" srcset="/images/showcase/stage-300.webp 300w, /images/showcase/stage.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/stage.jpg" alt="Two people on stage in a hangout" loading="lazy"></picture></div>
+        <div class="about-phone-frame--small"><picture><source type="image/webp" srcset="/images/showcase/new-hangout-language-300.webp 300w, /images/showcase/new-hangout-language.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/new-hangout-language.jpg" alt="Starting a hangout: pick a kind and a language, Friends only, Go Live" loading="lazy"></picture></div>
+      </div>
+      <div class="about-feature-text">
+        <span class="about-feature-label about-feature-label--dark">Hangouts</span>
+        <h2 class="about-feature-heading about-feature-heading--dark">Start a room. Your friends drop in.</h2>
+        <p class="about-feature-desc about-feature-desc--dark">Talk on stage, turn on a camera or follow along with captions. Your day shows which friends are live.</p>
+        <a class="about-feature-link" href="/guides/hangouts">Start a hangout</a>
       </div>
     </div>
   </section>
 
-  <!-- Also in Infotograf: words only, every item is something you can do -->
+  <section class="about-feature about-feature--light">
+    <div class="about-feature-inner">
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small"><picture><source type="image/webp" srcset="/images/showcase/inorder-300.webp 300w, /images/showcase/inorder.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/inorder.jpg" alt="In Order: cards on a timeline from 1837 to 1975, with the next cards to place" loading="lazy"></picture></div>
+        <div class="about-phone-frame--small"><picture><source type="image/webp" srcset="/images/showcase/closeenough-300.webp 300w, /images/showcase/closeenough.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/closeenough.jpg" alt="Close Enough: your guess on a wooden ruler, the true number of seats and the hints" loading="lazy"></picture></div>
+      </div>
+      <div class="about-feature-text">
+        <span class="about-feature-label">Games</span>
+        <h2 class="about-feature-heading">Make a game night of it.</h2>
+        <p class="about-feature-desc">Put events in order with friends, or take five rounds on your own in Daily 5 and share your result card.</p>
+        <a class="about-feature-link" href="/guides/games">Play Daily 5</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-feature about-feature--dark">
+    <div class="about-feature-inner about-feature-inner--reverse">
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small about-phone-frame--dark"><picture><source type="image/webp" srcset="/images/showcase/lookup-card-300.webp 300w, /images/showcase/lookup-card.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/lookup-card.jpg" alt="Look up: the word serendipity with its sound and meaning" loading="lazy"></picture></div>
+      </div>
+      <div class="about-feature-text">
+        <span class="about-feature-label about-feature-label--dark">Learn</span>
+        <h2 class="about-feature-heading about-feature-heading--dark">Keep the words you find.</h2>
+        <p class="about-feature-desc about-feature-desc--dark">Look up a word mid-conversation, hear how it sounds and save it in your Word book for tomorrow. In a Language room, take turns: Spanish now, English next.</p>
+        <a class="about-feature-link" href="/guides/learning">Look up a word or swap languages</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-feature about-feature--light">
+    <div class="about-feature-inner">
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small"><picture><source type="image/webp" srcset="/images/showcase/song-sheet-300.webp 300w, /images/showcase/song-sheet.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/song-sheet.jpg" alt="A song sheet with chords above the words" loading="lazy"></picture></div>
+      </div>
+      <div class="about-feature-text">
+        <span class="about-feature-label">Music</span>
+        <h2 class="about-feature-heading">Play from the same song sheet.</h2>
+        <p class="about-feature-desc">Paste your chords and lyrics, tune up together and let Follow me move the room through the song as you play.</p>
+        <a class="about-feature-link" href="/guides/music">Play music in a hangout</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-feature about-feature--dark">
+    <div class="about-feature-inner about-feature-inner--reverse">
+      <div class="about-feature-phones">
+        <div class="about-phone-frame--small about-phone-frame--dark"><picture><source type="image/webp" srcset="/images/showcase/hidden-words-300.webp 300w, /images/showcase/hidden-words.webp 554w" sizes="(max-width: 768px) 34vw, 240px"><img decoding="async" width="554" height="1200" src="/images/showcase/hidden-words.jpg" alt="Hidden Words with spoiler, crypto and giveaway hidden" loading="lazy"></picture></div>
+      </div>
+      <div class="about-feature-text">
+        <span class="about-feature-label about-feature-label--dark">Calm &amp; safety</span>
+        <h2 class="about-feature-heading about-feature-heading--dark">You decide who reaches you.</h2>
+        <p class="about-feature-desc about-feature-desc--dark">Hide words in comments, limit who can start a chat and set quiet hours for notifications.</p>
+        <a class="about-feature-link" href="/guides/calm-and-safety">Set up calm tools</a>
+      </div>
+    </div>
+  </section>
+
   <section class="about-also">
-    <div class="about-also-inner">
+    <div class="about-faq-inner">
       <h2 class="about-feature-heading">Also in Infotograf</h2>
-      <ul class="about-also-grid">
-        <li><b>Word book</b><span>Words you save, with reviews</span></li>
-        <li><b>Study timer</b><span>Focus together, mics off</span></li>
-        <li><b>Q&amp;A</b><span>Ask the room, vote questions up</span></li>
-        <li><b>Debate board</b><span>Points for and against</span></li>
-        <li><b>Tuner and chords</b><span>For music rooms</span></li>
-        <li><b>Topic cards and polls</b><span>Something to talk about</span></li>
-        <li><b>Daily 5</b><span>Five rounds a day</span></li>
-        <li><b>Photo DNA</b><span>The story behind a photo</span></li>
-        <li><b>Voice notes</b><span>In messages and on photos</span></li>
-        <li><b>Language rooms</b><span>Talk in two languages</span></li>
-      </ul>
-      <p class="about-also-more"><a href="/whats-new">What&rsquo;s new</a> &middot; <a href="/guides">Guides</a></p>
+      <details class="faq-item">
+        <summary>Direct and group chats</summary>
+        <div class="faq-answer"><p>Send photos and voice notes, or start a group with people who follow you back. <a href="/guides/photos">Start a group chat</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Your day</summary>
+        <div class="faq-answer"><p>Find friends who are live, word cards due for review, your focus minutes and today&rsquo;s Daily 5 in the Hangout tab.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>The Debate table and study clock</summary>
+        <div class="faq-answer"><p>Put points for and against a motion on the Debate table. In Study, the whole room shares a focus clock. <a href="/guides/learning">Use the study clock</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Q&amp;A and language rooms</summary>
+        <div class="faq-answer"><p>Vote up a question for the room, translate a message or tap a word in a caption to hear it spoken.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>More games</summary>
+        <div class="faq-answer"><p>Sketch It, Odd One Out and Name &rsquo;Em All are among the room games. The Curiosity Pack adds In Order, Close Enough, Zoom Out and Word Trail. <a href="/guides/games">Start a room game</a>.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Room controls</summary>
+        <div class="faq-answer"><p>Tap a speaker to change their volume just for you. Hosts can set a rule, lock the room or mute the stage. <a href="/safety">Safety in Infotograf</a>.</p></div>
+      </details>
+      <p class="about-also-more"><a href="/whats-new">What&rsquo;s new</a> &middot; <a href="/guides">All guides</a></p>
+    </div>
+  </section>
+
+  <!-- Questions people ask first: short answers, tap to open -->
+  <section class="about-faq">
+    <div class="about-faq-inner">
+      <h2 class="about-feature-heading">Questions</h2>
+      <details class="faq-item">
+        <summary>Is it free?</summary>
+        <div class="faq-answer"><p>Yes. Photos, hangouts, the starter games and Daily 5 are free. Supporter (&pound;4.99 a month or &pound;39.99 a year) is optional and helps keep Infotograf running.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Is there an algorithm?</summary>
+        <div class="faq-answer"><p>No. Your feed is the people you follow, newest first. Nothing is boosted, and Supporters don't get more reach.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Why are Hangouts 18+?</summary>
+        <div class="faq-answer"><p>You can meet people you don&rsquo;t know in a live room. You must be 18 or over to join or host, and the app checks your date of birth.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Do you record what's said in a hangout?</summary>
+        <div class="faq-answer"><p>No. Voice and video are live and never recorded by us. Anyone listening could still record, so share only what you'd say in public.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>Can I take my photos with me?</summary>
+        <div class="faq-answer"><p>Yes. Settings &rarr; Download My Data gives you a copy of everything, and you can <a href="/delete-account">delete your account</a> whenever you like.</p></div>
+      </details>
     </div>
   </section>
 
@@ -195,16 +218,15 @@
   <section class="about-support">
     <div class="about-support-inner">
       <div class="about-support-photo">
-        <img src="/images/quentin.jpg" alt="Quentin, creator of Infotograf">
+        <picture><source type="image/webp" srcset="/images/quentin-300.webp 300w, /images/quentin.webp 730w" sizes="(max-width: 768px) 60vw, 360px"><img decoding="async" width="730" height="746" src="/images/quentin.jpg" alt="Quentin, creator of Infotograf" loading="lazy"></picture>
       </div>
       <div class="about-support-text">
-        <h2 class="about-support-heading">We need your support!</h2>
+        <h2 class="about-support-heading">Help Infotograf grow.</h2>
         <p class="about-support-body">
-          We're an open source project that is <span style="color: #7c6fff; font-weight: 500;">funded by people like you.</span>
-          Infotograf has no ads, no investors, and no data harvesting. Your contributions keep the servers running and the project moving forward.
+          Supporters help pay for the servers that keep your photos and rooms running.
         </p>
-        <a href="/donate" class="about-support-cta">
-          How to support our project
+        <a href="/supporters" class="about-support-cta">
+          What Supporters get
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
       </div>
@@ -212,14 +234,16 @@
   </section>
 
   <!-- Final CTA -->
-  <section class="about-cta">
+  <section class="about-cta" id="get-the-app">
     <h2 class="about-cta-heading">Get Infotograf</h2>
-    <p class="about-cta-text">Free on iPhone and Android.</p>
+    <p class="about-cta-text">Free on iPhone. Android is coming soon to Google Play.</p>
     <div class="hero-cta-group">
       <a href="https://apps.apple.com/app/id6761331537" class="hero-cta">Download on the App Store</a>
-      <a href="https://play.google.com/apps/testing/com.infotograf.android" class="hero-cta hero-cta--secondary">Get it on Google Play (Beta)</a>
+      <span class="hero-cta hero-cta--secondary hero-cta--soon" role="note">Google Play: coming soon</span>
     </div>
   </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -230,13 +254,14 @@
         <li><a href="/whats-new">What&rsquo;s new</a></li>
         <li><a href="/guides">Guides</a></li>
         <li><a href="/safety">Safety</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/supporters">Supporter</a></li>
+        <li><a href="/support">Help</a></li>
         <li><a href="/guidelines">Guidelines</a></li>
         <li><a href="/child-safety">Child Safety</a></li>
-        <li><a href="/support">Support</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/delete-account">Delete Your Account</a></li>
-        <li><a href="/donate">Donate</a></li>
+        <li><a href="/login">Log in</a></li>
       </ul>
     </div>
     <p class="footer-copyright">&copy; 2026 Infotograf. All rights reserved.</p>

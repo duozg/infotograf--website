@@ -15,9 +15,7 @@ export function GetAppPage() {
           <a href="https://apps.apple.com/app/id6761331537" target="_blank" rel="noopener noreferrer" className={login.storeBtn}>
             App Store
           </a>
-          <a href="https://play.google.com/apps/testing/com.infotograf.android" target="_blank" rel="noopener noreferrer" className={login.storeBtn}>
-            Google Play (Beta)
-          </a>
+          <span>Coming soon to Google Play</span>
         </div>
         <p className={styles.subtitle}>
           Already have an account? <Link to="/login">Log in</Link>

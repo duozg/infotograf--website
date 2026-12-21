@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fediverse — Infotograf</title>
-  <meta name="description" content="How I connected Infotograf to the Fediverse. By Quentin (Duong Nguyen).">
+  <link rel="canonical" href="https://infotograf.com/fediverse">
+  <meta name="description" content="How optional Fediverse sharing works for public Infotograf accounts.">
   <meta name="theme-color" content="#1c1a1b">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Infotograf and the Fediverse">
-  <meta property="og:description" content="How I connected Infotograf to the decentralised social web. By Quentin (Duong Nguyen).">
+  <meta property="og:description" content="How optional Fediverse sharing works for public Infotograf accounts.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://infotograf.com/fediverse">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Georgia' font-style='italic'>i</text></svg>">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <!-- Mastodon verification & Fediverse author attribution -->
   <link rel="me" href="https://mastodon.social/@quentin97">
   <meta name="fediverse:creator" content="@quentin97@mastodon.social">
 
-  <link rel="stylesheet" href="/css/style.css?v=5">
+  <link rel="stylesheet" href="/css/style.css?v=12">
 </head>
 <body>
 
@@ -32,241 +35,29 @@
         <li><a href="/about">About</a></li>
         <li><a href="/guides">Guides</a></li>
         <li><a href="/safety">Safety</a></li>
-        <li><a href="/support">Support</a></li>
-        <li><a href="/whats-new">What&rsquo;s new</a></li>
-        <li><a href="/donate">Donate</a></li>
-        <li><a href="/login">Log in</a></li>
+        <li><a href="/support">Help</a></li>
+        <li><a href="/about#get-the-app">Get the app</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="fedi-hero">
-    <p class="fedi-hero-byline">By Quentin (Duong Nguyen)</p>
-    <h1 class="fedi-hero-title">I connected <em class="fedi-hero-logo">Infotograf</em><br>to the Fediverse</h1>
-    <p class="fedi-hero-subtitle">
-      Your photos, connected to millions of people across the open social web.<br><strong>Federation is paused for now</strong> while we finish safety work. This page explains how it works and what's coming back.
-    </p>
-
-    <!-- Illustration: connected platforms -->
-    <div class="fedi-illustration fedi-illustration--hero">
-      <svg viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg" aria-label="Infotograf connected to Fediverse platforms">
-        <!-- Connection lines (behind nodes) -->
-        <line x1="220" y1="100" x2="80" y2="50" stroke="#9d9eff" stroke-width="2" opacity="0.45"/>
-        <line x1="220" y1="100" x2="360" y2="50" stroke="#9d9eff" stroke-width="2" opacity="0.45"/>
-        <line x1="220" y1="100" x2="60" y2="160" stroke="#9d9eff" stroke-width="2" opacity="0.4"/>
-        <line x1="220" y1="100" x2="380" y2="160" stroke="#9d9eff" stroke-width="2" opacity="0.4"/>
-        <line x1="220" y1="100" x2="150" y2="195" stroke="#9d9eff" stroke-width="2" opacity="0.35"/>
-        <line x1="220" y1="100" x2="290" y2="195" stroke="#9d9eff" stroke-width="2" opacity="0.35"/>
-        <!-- Central node (Infotograf) -->
-        <circle cx="220" cy="100" r="30" fill="#5a9ad8"/>
-        <text x="220" y="97" text-anchor="middle" fill="#fff" font-size="13" font-family="Georgia" font-style="italic">Infotograf</text>
-        <text x="220" y="112" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="8">you</text>
-        <!-- Platform nodes with labels -->
-        <circle cx="80" cy="50" r="18" fill="#6364ff" opacity="0.85"/>
-        <text x="80" y="54" text-anchor="middle" fill="#fff" font-size="8" font-weight="500">Mastodon</text>
-        <circle cx="360" cy="50" r="18" fill="#6364ff" opacity="0.85"/>
-        <text x="360" y="54" text-anchor="middle" fill="#fff" font-size="8" font-weight="500">Pixelfed</text>
-        <circle cx="60" cy="160" r="15" fill="#6364ff" opacity="0.7"/>
-        <text x="60" y="164" text-anchor="middle" fill="#fff" font-size="7" font-weight="500">Misskey</text>
-        <circle cx="380" cy="160" r="15" fill="#6364ff" opacity="0.7"/>
-        <text x="380" y="164" text-anchor="middle" fill="#fff" font-size="7" font-weight="500">Pleroma</text>
-        <circle cx="150" cy="195" r="13" fill="#6364ff" opacity="0.6"/>
-        <text x="150" y="199" text-anchor="middle" fill="#fff" font-size="7" font-weight="500">Threads</text>
-        <circle cx="290" cy="195" r="13" fill="#6364ff" opacity="0.6"/>
-        <text x="290" y="199" text-anchor="middle" fill="#fff" font-size="7" font-weight="500">Friendica</text>
-      </svg>
+  <main>
+    <div class="content-page-header">
+      <h1>Fediverse sharing</h1>
+      <p class="last-updated">Optional sharing with other photo and social apps.</p>
     </div>
-  </section>
-
-
-  <!-- What is the Fediverse -->
-  <section class="fedi-section fedi-section--light">
-    <div class="fedi-section-inner">
-      <h2 class="fedi-section-heading">So what's the Fediverse?</h2>
-
-      <div class="fedi-prose">
-        <p>
-          You know how email works right? You can have Gmail and send a message to someone on Outlook.
-          Different apps, same system. Noone owns email.
-        </p>
-        <p>
-          The Fediverse is the same idea but for social media. Platforms like Mastodon, Pixelfed,
-          and Infotograf are all seperate apps — but they can talk to each other. So if you post a photo
-          on Infotograf, someone on Mastodon can see it, like it, and comment on it. And you'll see
-          their interactions right in your feed.
-        </p>
-        <p>
-          Your identity, your photos, your followers — they belong to you and travel with you.
-          That's the whole point.
-        </p>
-      </div>
-
-      <!-- Illustration: email = fediverse analogy -->
-      <div class="fedi-illustration fedi-illustration--comparison">
-        <div class="fedi-comparison-row">
-          <div class="fedi-comparison-card">
-            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-label="Email analogy">
-              <rect x="10" y="15" width="100" height="50" rx="4" fill="none" stroke="#555" stroke-width="2.5"/>
-              <polyline points="10,15 60,48 110,15" fill="none" stroke="#555" stroke-width="2.5"/>
-            </svg>
-            <span class="fedi-comparison-label">Email</span>
-            <span class="fedi-comparison-desc">Gmail → Outlook → Yahoo<br>Different apps, same system</span>
-          </div>
-          <div class="fedi-comparison-arrow">
-            <svg viewBox="0 0 40 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <text x="10" y="18" fill="#555" font-size="18">=</text>
-            </svg>
-          </div>
-          <div class="fedi-comparison-card">
-            <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" aria-label="Fediverse analogy">
-              <circle cx="35" cy="40" r="16" fill="none" stroke="#5050cc" stroke-width="2.5"/>
-              <circle cx="85" cy="40" r="16" fill="none" stroke="#3b7bb8" stroke-width="2.5"/>
-              <line x1="51" y1="40" x2="69" y2="40" stroke="#5050cc" stroke-width="2.5" opacity="0.7"/>
-              <text x="35" y="44" text-anchor="middle" fill="#5050cc" font-size="9" font-weight="600">M</text>
-              <text x="85" y="44" text-anchor="middle" fill="#3b7bb8" font-size="10" font-family="Georgia" font-style="italic">i</text>
-            </svg>
-            <span class="fedi-comparison-label">Fediverse</span>
-            <span class="fedi-comparison-desc">Mastodon → Infotograf → Pixelfed<br>Different apps, same system</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- What you get -->
-  <section class="fedi-section fedi-section--dark">
-    <div class="fedi-section-inner">
-      <h2 class="fedi-section-heading fedi-section-heading--dark">What this means for you</h2>
-
-      <div class="fedi-feature-grid">
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Search icon">
-              <circle cx="28" cy="28" r="18" fill="none" stroke="#8b8cff" stroke-width="2.5"/>
-              <line x1="41" y1="41" x2="56" y2="56" stroke="#8b8cff" stroke-width="2.5" stroke-linecap="round"/>
-              <text x="28" y="34" text-anchor="middle" fill="#8b8cff" font-size="16" font-weight="bold">@</text>
-            </svg>
-          </div>
-          <h3>Follow anyone, anywhere</h3>
-          <p>Search for people on Mastodon, Pixelfed, or any Fediverse platform and follow them directly from Infotograf.</p>
-        </div>
-
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Mixed feed icon">
-              <rect x="8" y="6" width="48" height="14" rx="3" fill="#3a3839" stroke="#666" stroke-width="1.5"/>
-              <rect x="8" y="25" width="48" height="14" rx="3" fill="#3a3839" stroke="#8b8cff" stroke-width="1.5"/>
-              <rect x="8" y="44" width="48" height="14" rx="3" fill="#3a3839" stroke="#666" stroke-width="1.5"/>
-              <circle cx="50" cy="32" r="5" fill="#8b8cff" opacity="0.9"/>
-            </svg>
-          </div>
-          <h3>Everything in one feed</h3>
-          <p>Posts from other platforms show up in your regular feed, chronologically. A small purple badge lets you know where they came from.</p>
-        </div>
-
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Notification icon">
-              <path d="M32 8c-10 0-18 8-18 18v10l-4 6h44l-4-6V26c0-10-8-18-18-18z" fill="none" stroke="#aaa" stroke-width="2.5"/>
-              <circle cx="32" cy="54" r="4" fill="#aaa"/>
-              <circle cx="46" cy="14" r="7" fill="#8b8cff"/>
-            </svg>
-          </div>
-          <h3>Likes and comments from everywhere</h3>
-          <p>When someone on Mastodon likes your photo or leaves a comment, you'll see it in your notifications just like any other interaction.</p>
-        </div>
-
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Heart icon">
-              <path d="M32 52s-20-12-20-26c0-7 5.5-12 12-12 4 0 6.5 2 8 4 1.5-2 4-4 8-4 6.5 0 12 5 12 12 0 14-20 26-20 26z" fill="none" stroke="#ed4956" stroke-width="2.5"/>
-              <line x1="4" y1="32" x2="18" y2="32" stroke="#8b8cff" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.6"/>
-              <line x1="46" y1="32" x2="60" y2="32" stroke="#8b8cff" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.6"/>
-            </svg>
-          </div>
-          <h3>Like across platforms</h3>
-          <p>Like a photo from Mastodon or Pixelfed right in Infotograf. Your like gets federated back to the original author on their platform.</p>
-        </div>
-
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Comment icon">
-              <path d="M10 12h44v30H26l-10 10V42H10z" fill="none" stroke="#5a9ad8" stroke-width="2.5"/>
-              <circle cx="24" cy="27" r="2" fill="#8b8cff"/>
-              <circle cx="32" cy="27" r="2" fill="#8b8cff"/>
-              <circle cx="40" cy="27" r="2" fill="#8b8cff"/>
-            </svg>
-          </div>
-          <h3>Comment and reply</h3>
-          <p>Comment on remote posts and the reply travels back to the author's instance. When they reply to you, it syncs back to Infotograf.</p>
-        </div>
-
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Bookmark icon">
-              <path d="M18 8h28v48l-14-10-14 10z" fill="none" stroke="#f5a623" stroke-width="2.5"/>
-            </svg>
-          </div>
-          <h3>Bookmark anything</h3>
-          <p>Save any post to your bookmarks — local or from the Fediverse. Bookmarks are private and stay on your device.</p>
-        </div>
-
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Discover icon">
-              <circle cx="32" cy="32" r="24" fill="none" stroke="#8b8cff" stroke-width="2" stroke-dasharray="4 3"/>
-              <circle cx="22" cy="26" r="6" fill="none" stroke="#aaa" stroke-width="1.5"/>
-              <circle cx="42" cy="26" r="6" fill="none" stroke="#8b8cff" stroke-width="1.5"/>
-              <circle cx="32" cy="44" r="6" fill="none" stroke="#aaa" stroke-width="1.5"/>
-              <line x1="27" y1="28" x2="37" y2="28" stroke="#8b8cff" stroke-width="1" opacity="0.5"/>
-              <line x1="25" y1="31" x2="30" y2="40" stroke="#aaa" stroke-width="1" opacity="0.4"/>
-              <line x1="39" y1="31" x2="34" y2="40" stroke="#aaa" stroke-width="1" opacity="0.4"/>
-            </svg>
-          </div>
-          <h3>Discover fediverse people</h3>
-          <p>Browse a dedicated discover tab to find people across the Fediverse. Search by handle like <code>@user@mastodon.social</code> and follow them.</p>
-        </div>
-
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Sync icon">
-              <path d="M12 32c0-11 9-20 20-20 7 0 13 3.5 16.5 9" fill="none" stroke="#8b8cff" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M52 32c0 11-9 20-20 20-7 0-13-3.5-16.5-9" fill="none" stroke="#5a9ad8" stroke-width="2.5" stroke-linecap="round"/>
-              <polygon points="48,16 52,22 44,22" fill="#8b8cff"/>
-              <polygon points="16,48 12,42 20,42" fill="#5a9ad8"/>
-            </svg>
-          </div>
-          <h3>Two-way sync</h3>
-          <p>Delete a post on Infotograf? It vanishes from Mastodon too. Delete a comment? Same thing. Everything stays in sync both ways.</p>
-        </div>
-
-        <div class="fedi-feature-card">
-          <div class="fedi-feature-icon">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Privacy icon">
-              <rect x="16" y="28" width="32" height="24" rx="3" fill="none" stroke="#5a9ad8" stroke-width="2.5"/>
-              <path d="M24 28V20c0-4.4 3.6-8 8-8s8 3.6 8 8v8" fill="none" stroke="#5a9ad8" stroke-width="2.5"/>
-              <circle cx="32" cy="40" r="3" fill="#5a9ad8"/>
-            </svg>
-          </div>
-          <h3>Completely opt-in</h3>
-          <p>You decide wether to turn it on or not. Nothing changes unless you want it to. Private accounts stay private, always.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- The story -->
-  <section class="fedi-section fedi-section--light">
-    <div class="fedi-section-inner">
-      <h2 class="fedi-section-heading">How I built it</h2>
-
+    <div class="content-body">
+      <h2>What gets shared?</h2>
+      <p>Fediverse sharing is off by default. With sharing on, people on services such as Mastodon and Pixelfed can follow your public account and receive your public posts.</p>
+      <h2>Where is the setting?</h2>
+      <p>In the app, open <b>Settings › Fediverse</b> to check your account. Private accounts keep sharing off. Other servers may keep copies of posts they have already received.</p>
+      <p><a href="/privacy">How Infotograf handles your data</a></p>
+      <details class="faq-item">
+        <summary>How I built it, by Quentin</summary>
       <div class="fedi-prose">
         <p>
           I was in a cafe early 2026 and I thought — what if your Infotograf photos could
-          reach people on Mastodon and Pixelfed, and theirs could reach you? Turns out theres
+          reach people on Mastodon and Pixelfed, and theirs could reach you? Turns out there's
           a W3C standard for exactly that. It's called ActivityPub, and I decided to build it
           into Infotograf from scratch.
         </p>
@@ -330,7 +121,7 @@
           <div class="fedi-journal-content">
             <h3>Step 2 — Cryptographic keys</h3>
             <p>
-              In the Fediverse, servers dont just trust eachother blindly. Every message has to
+              In the Fediverse, servers don't just trust each other blindly. Every message has to
               be signed with a cryptographic key so the receiving server can verify it's genuine.
               I generate a unique RSA-2048 keypair for each user who opts in — the private key
               stays on our server, the public key is shared in their Actor profile so anyone
@@ -383,7 +174,7 @@
             <p>
               I built a Redis job queue for this so deliveries happen in the background — you
               get your response instantly, and the federation stuff happens behind the scenes.
-              If a server is down, we retry automaticaly with exponential backoff.
+              If a server is down, we retry automatically with exponential backoff.
             </p>
             <!-- Illustration: photo delivery flow -->
             <div class="fedi-illustration">
@@ -618,181 +409,15 @@
               Infotograf lets you capture ambient sound and voice clips with every photo.
               That's something unique to us. When your photos travel to Mastodon, people
               see the image and caption beautifully — but the audio experience, the cafe
-              rain or your voice describing the light, thats something you only get on Infotograf.
+              rain or your voice describing the light, that's something you only get on Infotograf.
             </p>
           </div>
         </div>
       </div>
+      </details>
+      <p class="page-next">Questions? <a href="/support">Help</a> &middot; <a href="/guides">Read the guides</a> &middot; <a href="/about#get-the-app">Get Infotograf</a></p>
     </div>
-  </section>
-
-
-  <!-- Everything that's working -->
-  <section class="fedi-section fedi-section--dark">
-    <div class="fedi-section-inner">
-      <h2 class="fedi-section-heading fedi-section-heading--dark">Everything that's working</h2>
-
-      <div class="fedi-prose fedi-prose--dark" style="max-width: 640px; margin: 0 auto;">
-        <div style="column-count: 2; column-gap: 40px; font-size: 14px; line-height: 2.2;">
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; WebFinger discovery</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; ActivityPub Actor profiles</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; RSA-2048 keypair generation</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; HTTP Signature signing</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; HTTP Signature verification</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Outbound post federation</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Image + caption delivery</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Inbound Follow / Accept</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Outbound Follow / Accept</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Inbound Like on local posts</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Inbound Comment on local posts</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Like remote posts (federated)</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Unlike remote posts (Undo)</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Comment on remote posts</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Replies to our remote comments</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Bookmark remote posts (local)</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Remote posts in feed</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Fediverse discover tab</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Remote actor profile sheets</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Post deletion sync (both ways)</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Comment deletion sync</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Undo Like / Undo Follow</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Push notifications for fedi</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Purple fediverse badges in UI</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Redis delivery queue + retries</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; NodeInfo endpoint</p>
-          <p style="margin: 0; color: var(--text-secondary-dark);">&#x2705; Opt-in federation toggle</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- The tech stack -->
-  <section class="fedi-section fedi-section--dark" style="padding-top: 0;">
-    <div class="fedi-section-inner">
-      <h2 class="fedi-section-heading fedi-section-heading--dark">The tech behind it</h2>
-
-      <!-- Illustration: architecture stack -->
-      <div class="fedi-illustration fedi-illustration--architecture">
-        <svg viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg" aria-label="Infotograf federation architecture">
-          <!-- iOS App -->
-          <rect x="10" y="25" width="110" height="55" rx="4" fill="#3a3839" stroke="#888" stroke-width="2"/>
-          <text x="65" y="48" text-anchor="middle" fill="#e8e6e7" font-size="10" font-weight="500">iOS App</text>
-          <text x="65" y="63" text-anchor="middle" fill="#8a8889" font-size="8">SwiftUI</text>
-
-          <!-- Arrow -->
-          <line x1="120" y1="52" x2="160" y2="52" stroke="#888" stroke-width="2" marker-end="url(#arrGrayDk)"/>
-          <text x="140" y="45" text-anchor="middle" fill="#8a8889" font-size="7">HTTPS</text>
-
-          <!-- Backend -->
-          <rect x="160" y="10" width="155" height="85" rx="4" fill="#3a3839" stroke="#5a9ad8" stroke-width="2"/>
-          <text x="238" y="35" text-anchor="middle" fill="#e8e6e7" font-size="10" font-weight="500">Node.js / Fastify</text>
-          <text x="238" y="50" text-anchor="middle" fill="#8a8889" font-size="8">existing API routes</text>
-          <text x="238" y="67" text-anchor="middle" fill="#8b8cff" font-size="9" font-weight="500">/ap/* federation routes</text>
-          <text x="238" y="82" text-anchor="middle" fill="#8a8889" font-size="8">WebFinger, Actor, Inbox</text>
-
-          <!-- Arrow to remote -->
-          <line x1="315" y1="52" x2="365" y2="52" stroke="#8b8cff" stroke-width="2" marker-end="url(#arrPurpleDk)"/>
-          <text x="340" y="44" text-anchor="middle" fill="#8b8cff" font-size="7">ActivityPub</text>
-
-          <!-- Remote servers -->
-          <rect x="365" y="25" width="185" height="55" rx="4" fill="#3a3839" stroke="#8b8cff" stroke-width="1.5"/>
-          <text x="458" y="48" text-anchor="middle" fill="#e8e6e7" font-size="10" font-weight="500">Mastodon / Pixelfed / ...</text>
-          <text x="458" y="63" text-anchor="middle" fill="#8a8889" font-size="8">any ActivityPub server</text>
-
-          <!-- PostgreSQL -->
-          <rect x="160" y="125" width="110" height="55" rx="4" fill="#3a3839" stroke="#888" stroke-width="2"/>
-          <text x="215" y="148" text-anchor="middle" fill="#e8e6e7" font-size="10" font-weight="500">PostgreSQL</text>
-          <text x="215" y="163" text-anchor="middle" fill="#8a8889" font-size="8">keypairs, remote actors</text>
-
-          <!-- Redis -->
-          <rect x="290" y="125" width="110" height="55" rx="4" fill="#3a3839" stroke="#e67e22" stroke-width="1.5"/>
-          <text x="345" y="148" text-anchor="middle" fill="#e8e6e7" font-size="10" font-weight="500">Redis + BullMQ</text>
-          <text x="345" y="163" text-anchor="middle" fill="#8a8889" font-size="8">delivery queue</text>
-
-          <!-- R2 -->
-          <rect x="420" y="125" width="110" height="55" rx="4" fill="#3a3839" stroke="#888" stroke-width="2"/>
-          <text x="475" y="148" text-anchor="middle" fill="#e8e6e7" font-size="10" font-weight="500">Cloudflare R2</text>
-          <text x="475" y="163" text-anchor="middle" fill="#8a8889" font-size="8">photos &amp; audio</text>
-
-          <!-- Vertical arrows -->
-          <line x1="215" y1="95" x2="215" y2="125" stroke="#888" stroke-width="2" marker-end="url(#arrGrayDk)"/>
-          <line x1="345" y1="95" x2="345" y2="125" stroke="#888" stroke-width="2" marker-end="url(#arrGrayDk)"/>
-
-          <!-- Domain -->
-          <rect x="155" y="205" width="260" height="30" rx="15" fill="none" stroke="#5a9ad8" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <text x="285" y="224" text-anchor="middle" fill="#5a9ad8" font-size="10">infotograf.com — your identity domain</text>
-
-          <defs>
-            <marker id="arrGrayDk" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
-              <path d="M0,0 L7,2.5 L0,5" fill="none" stroke="#888" stroke-width="1"/>
-            </marker>
-            <marker id="arrPurpleDk" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto">
-              <path d="M0,0 L7,2.5 L0,5" fill="none" stroke="#8b8cff" stroke-width="1"/>
-            </marker>
-          </defs>
-        </svg>
-      </div>
-
-      <div class="fedi-prose fedi-prose--dark fedi-prose--centered">
-        <p>
-          I built the federation layer entirely from scratch using Node.js and the built-in
-          <code>crypto</code> module — no third-party ActivityPub libraries. The federation
-          routes live under <code>/ap/*</code>, completely seperate from the existing API,
-          so the iOS app is never affected. All deliveries go through a Redis queue with
-          automatic retries, so nothing gets lost if a remote server is temporarly down.
-        </p>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Your identity -->
-  <section class="fedi-section fedi-section--dark" style="padding-top: 0;">
-    <div class="fedi-section-inner">
-      <h2 class="fedi-section-heading fedi-section-heading--dark">Your Fediverse identity</h2>
-
-      <div class="fedi-identity-card">
-        <div class="fedi-identity-avatar">
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="User avatar placeholder">
-            <rect width="80" height="80" rx="4" fill="#444"/>
-            <circle cx="40" cy="32" r="14" fill="#5a5859"/>
-            <ellipse cx="40" cy="68" rx="22" ry="16" fill="#5a5859"/>
-          </svg>
-        </div>
-        <div class="fedi-identity-info">
-          <span class="fedi-identity-name">yourname</span>
-          <span class="fedi-identity-handle">@yourname@infotograf.com</span>
-          <span class="fedi-identity-note">Discoverable from any Fediverse platform</span>
-        </div>
-      </div>
-
-      <div class="fedi-prose fedi-prose--dark fedi-prose--centered">
-        <p>
-          Turn on the Fediverse in your settings and you become
-          <strong>@yourname@infotograf.com</strong>. Anyone on Mastodon, Pixelfed, or
-          any other Fediverse platform can find you and follow you. You don't need
-          another account. Just flip the switch.
-        </p>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- CTA -->
-  <section class="fedi-section fedi-section--cta">
-    <div class="fedi-section-inner">
-      <h2 class="fedi-cta-heading">Paused for now</h2>
-      <p class="fedi-cta-text">
-        Federation is switched off while we finish safety work. When it's back, you'll choose whether your photos join the open social web. Your account and photos stay on Infotograf either way.
-      </p>
-      <div class="hero-cta-group">
-        <a href="https://apps.apple.com/app/id6761331537" class="hero-cta">Download on the App Store</a>
-        <a href="https://play.google.com/apps/testing/com.infotograf.android" class="hero-cta hero-cta--secondary">Get it on Google Play (Beta)</a>
-      </div>
-    </div>
-  </section>
-
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -803,13 +428,14 @@
         <li><a href="/whats-new">What&rsquo;s new</a></li>
         <li><a href="/guides">Guides</a></li>
         <li><a href="/safety">Safety</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/supporters">Supporter</a></li>
+        <li><a href="/support">Help</a></li>
         <li><a href="/guidelines">Guidelines</a></li>
         <li><a href="/child-safety">Child Safety</a></li>
-        <li><a href="/support">Support</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/terms">Terms of Service</a></li>
         <li><a href="/delete-account">Delete Your Account</a></li>
-        <li><a href="/donate">Donate</a></li>
+        <li><a href="/login">Log in</a></li>
       </ul>
     </div>
     <p class="footer-copyright">&copy; 2026 Infotograf. All rights reserved.</p>

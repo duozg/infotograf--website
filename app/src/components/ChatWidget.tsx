@@ -3,19 +3,20 @@ import { useNavigate } from 'react-router-dom';
 import styles from './ChatWidget.module.css';
 import { Avatar } from './Avatar';
 import { api, parsePaginated } from '../api/client';
-import { Message } from '../models';
+import { Message, Conversation, conversationHeading } from '../models';
 import { timeAgo } from '../utils/timeAgo';
 import { useAuth } from '../context/AuthContext';
 
 interface ChatWidgetProps {
-  conversationId: string;
-  otherUser: { username: string; avatarUrl?: string };
+  conversation: Conversation;
   onClose: () => void;
 }
 
-export function ChatWidget({ conversationId, otherUser, onClose }: ChatWidgetProps) {
+export function ChatWidget({ conversation, onClose }: ChatWidgetProps) {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const conversationId = conversation.id;
+  const { title, person } = conversationHeading(conversation, user?.id);
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
@@ -131,10 +132,10 @@ export function ChatWidget({ conversationId, otherUser, onClose }: ChatWidgetPro
 
         <div
           className={styles.headerInfo}
-          onClick={() => navigate(`/profile/${otherUser.username}`)}
+          onClick={person ? () => navigate(`/profile/${person.username}`) : undefined}
         >
-          <Avatar src={otherUser.avatarUrl} username={otherUser.username} size="sm" />
-          <span className={styles.headerUsername}>{otherUser.username}</span>
+          <Avatar src={person?.avatarUrl} username={title} size="sm" />
+          <span className={styles.headerUsername}>{title}</span>
         </div>
 
         <div className={styles.headerActions}>
@@ -179,6 +180,7 @@ export function ChatWidget({ conversationId, otherUser, onClose }: ChatWidgetPro
                   className={`${styles.bubbleWrapper} ${isMine ? styles.mine : styles.theirs}`}
                 >
                   <div className={`${styles.bubble} ${isMine ? styles.mine : styles.theirs} ${msg.sendStatus === 'sending' ? styles.sending : ''} ${msg.sendStatus === 'failed' ? styles.failed : ''}`}>
+                    {conversation.isGroup && !isMine && <small className={styles.sender}>{conversation.members.find(member => member.id === msg.senderId)?.username || 'Former member'}</small>}
                     {msg.body === '[heart]' ? '\u2764\uFE0F' : msg.body}
                   </div>
                   <span className={styles.bubbleTime}>{timeAgo(msg.createdAt)}</span>

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import styles from './InboxModal.module.css';
 import { Avatar } from '../../components/Avatar';
 import { api } from '../../api/client';
-import { Conversation } from '../../models';
+import { Conversation, conversationHeading } from '../../models';
 import { timeAgo } from '../../utils/timeAgo';
 import { useAuth } from '../../context/AuthContext';
 import { usePolling } from '../../hooks/usePolling';
@@ -31,11 +31,6 @@ export function InboxModal({ onClose, onOpenChat }: InboxModalProps) {
   useEffect(() => { fetchConversations(); }, [fetchConversations]);
   usePolling(fetchConversations, 5000, true);
 
-  const getOtherMember = (conv: Conversation) => {
-    if (!user) return conv.members[0];
-    return conv.members.find(m => m.id !== user.id) || conv.members[0];
-  };
-
   return (
     <div className={styles.overlay} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className={styles.modal}>
@@ -51,7 +46,7 @@ export function InboxModal({ onClose, onOpenChat }: InboxModalProps) {
             <div className={styles.emptyState}>No messages yet.</div>
           )}
           {conversations.map(conv => {
-            const other = getOtherMember(conv);
+            const { title, person } = conversationHeading(conv, user?.id);
             const unread = conv.unreadCount || 0;
             const preview = conv.lastMessage
               ? (conv.lastMessage.body || (conv.lastMessage.imageUrl ? 'Photo' : conv.lastMessage.audioUrl ? 'Voice message' : ''))
@@ -63,9 +58,9 @@ export function InboxModal({ onClose, onOpenChat }: InboxModalProps) {
                 className={`${styles.convItem} ${unread > 0 ? styles.unread : ''}`}
                 onClick={() => onOpenChat(conv)}
               >
-                <Avatar src={other?.avatarUrl} username={other?.username} size="lg" />
+                <Avatar src={person?.avatarUrl} username={title} size="lg" />
                 <div className={styles.convInfo}>
-                  <div className={styles.convName}>{other?.username || 'Unknown'}</div>
+                  <div className={styles.convName}>{title}</div>
                   {preview && <div className={styles.convPreview}>{preview}</div>}
                 </div>
                 <div className={styles.convMeta}>

@@ -8,6 +8,12 @@ function onRefreshed(token: string) {
   refreshSubscribers = [];
 }
 
+export class ApiError extends Error {
+  constructor(message: string, readonly code?: string) {
+    super(message);
+  }
+}
+
 export async function apiRequest<T>(
   method: string,
   path: string,
@@ -30,7 +36,7 @@ export async function apiRequest<T>(
       : undefined,
   });
 
-  if (res.status === 401) {
+  if (res.status === 401 && path !== '/auth/login') {
     if (!isRefreshing) {
       isRefreshing = true;
       const refreshToken = localStorage.getItem('refreshToken');
@@ -75,7 +81,7 @@ export async function apiRequest<T>(
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({ message: res.statusText }));
-    throw new Error(err.message || err.error || `HTTP ${res.status}`);
+    throw new ApiError(err.message || err.error || `HTTP ${res.status}`, err.code);
   }
 
   if (res.status === 204) return undefined as T;
