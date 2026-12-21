@@ -1446,3 +1446,9 @@ picture { display: contents; }
 .release > summary h2 { margin: 14px 0; }
 .release > summary:focus-visible { outline: 2px solid var(--text-link-light); outline-offset: 4px; }
 .release-toc { font-size: 14px; line-height: 1.9; color: var(--text-secondary-light); margin: 0 0 8px; }
+
+/* ─── "In short" box at the top of Privacy and Terms (plan B5): plain words, the full text follows ─── */
+.in-short { border: 1px solid var(--border-primary-light); border-radius: 4px; padding: 14px 18px 6px; margin: 0 0 28px; }
+.in-short h2 { margin: 0 0 6px; font-size: 18px; }
+.in-short ul { margin: 0; padding-left: 20px; }
+.in-short li { margin: 0 0 8px; }
