@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/account",
+      "destination": "https://api.infotograf.com/account",
+      "permanent": false
+    },
+    {
       "source": "/moderation",
       "destination": "/guidelines",
       "permanent": true
@@ -30,7 +35,7 @@
     },
     {
       "source": "/login",
-      "destination": "/about#get-the-app",
+      "destination": "/account",
       "permanent": false
     },
     {
@@ -75,7 +80,7 @@
     },
     {
       "source": "/settings",
-      "destination": "/about#get-the-app",
+      "destination": "/account",
       "permanent": false
     },
     {

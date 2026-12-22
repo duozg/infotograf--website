@@ -1,10 +1,11 @@
 # Cloudflare Pages redirects, generated from vercel.json by scripts/cloudflare.py. Edit vercel.json, then re-run it.
+/account https://api.infotograf.com/account 302
 /moderation /guidelines 301
 /help /support 301
 /donate /supporters 301
 /verified /about 301
 / /about 301
-/login /about#get-the-app 302
+/login /account 302
 /register /about#get-the-app 302
 /feed /about#get-the-app 302
 /messages /about#get-the-app 302
@@ -13,7 +14,7 @@
 /activity /about#get-the-app 302
 /rss /about#get-the-app 302
 /upload /about#get-the-app 302
-/settings /about#get-the-app 302
+/settings /account 302
 /profile /about#get-the-app 302
 /profile/:username /@:username 301
 /post/:id /p/:id 301
