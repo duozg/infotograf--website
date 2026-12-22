@@ -24,3 +24,4 @@
 .notfound h1 { font-weight: 200; font-size: 32px; margin: 0 0 12px; color: var(--text-primary-light); }
 .notfound p { color: var(--text-secondary-light); font-size: 15px; line-height: 1.6; }
 .notfound-links { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.notfound-links a:not(.hero-cta) { color: var(--text-link-light); }

@@ -59,7 +59,7 @@ function sharePage(p: Page): string {
   <meta name="theme-color" content="#3b5e8a">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
   <link rel="stylesheet" href="/css/style.css?v=12">
-  <link rel="stylesheet" href="/css/share.css?v=3">
+  <link rel="stylesheet" href="/css/share.css?v=4">
   ${ld}
 </head>
 <body>
