@@ -15,6 +15,8 @@ jobs:
           fetch-depth: 0
       - name: Build
         run: bash build.sh
+      - name: Cloudflare files match vercel.json
+        run: python3 scripts/cloudflare.py && git diff --exit-code _redirects _headers
       - name: Check links, CSP rules, titles
         run: python3 scripts/check-site.py
       - name: Secret scan (gitleaks)

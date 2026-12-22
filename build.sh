@@ -13,4 +13,10 @@ for f in about.html guides.html safety.html whats-new.html privacy.html terms.ht
   [ -f "$f" ] && cp "$f" _out/
 done
 
+if [ -n "$CF_PAGES" ]; then
+  echo "==> Cloudflare Pages: redirects, headers and which paths run the share-page function"
+  cp _redirects _headers _out/
+  printf '%s\n' '{"version":1,"include":["/@*","/p/*","/h/*"],"exclude":[]}' > _out/_routes.json
+fi
+
 echo "==> Build complete. Output in _out/"
