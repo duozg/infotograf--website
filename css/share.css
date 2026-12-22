@@ -13,6 +13,12 @@
 .share-note { margin: 6px 0 0; color: var(--text-secondary-light); font-size: 13px; line-height: 1.5; }
 .share-card + .share-actions, .share-grid + .share-actions { margin-top: 18px; }
 
+.share-profile { display: flex; gap: 14px; align-items: flex-start; padding: 16px; }
+.share-avatar { flex: none; display: block; width: 72px; height: 72px; border-radius: 4px; border: 1px solid var(--border-secondary-light); background: var(--border-primary-light); object-fit: cover; }
+.share-name { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--text-primary-light); overflow-wrap: anywhere; }
+.share-handle { margin: 2px 0 0; font-size: 13px; color: var(--text-link-light); }
+.share-bio { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-primary-light); overflow-wrap: anywhere; white-space: pre-line; }
+
 /* Not-found page */
 .notfound { max-width: 480px; margin: 0 auto; padding: 80px 16px; text-align: center; }
 .notfound h1 { font-weight: 200; font-size: 32px; margin: 0 0 12px; color: var(--text-primary-light); }

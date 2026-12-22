@@ -30,6 +30,7 @@ type Page = {
   body?: string; // extra HTML under the card (the profile grid)
   invite?: boolean; // a Hangout invite: offer "open your invite" after installing
   jsonLd?: object;
+  profile?: { name: string; username: string; bio: string; avatar: string }; // a profile header instead of the photo card
 };
 
 /** One small page: preview tags, a card, "Open in Infotograf" and store buttons. Styles and script are files (CSP). */
@@ -58,16 +59,19 @@ function sharePage(p: Page): string {
   <meta name="theme-color" content="#3b5e8a">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
   <link rel="stylesheet" href="/css/style.css?v=12">
-  <link rel="stylesheet" href="/css/share.css?v=1">
+  <link rel="stylesheet" href="/css/share.css?v=2">
   ${ld}
 </head>
 <body>
   <nav class="nav"><div class="nav-inner"><a href="/about" class="nav-logo">Infotograf</a></div></nav>
   <main class="share">
-    <div class="share-card">
+    ${p.profile ? `<div class="share-card share-profile">
+      ${p.profile.avatar ? `<img class="share-avatar" src="${escapeHtml(p.profile.avatar)}" alt="" width="72" height="72">` : `<span class="share-avatar"></span>`}
+      <div><h1 class="share-name">${escapeHtml(p.profile.name)}</h1><p class="share-handle">@${escapeHtml(p.profile.username)}</p>${p.profile.bio ? `<p class="share-bio">${escapeHtml(p.profile.bio)}</p>` : ""}</div>
+    </div>` : `<div class="share-card">
       ${img ? `<img src="${img}" alt="${escapeHtml(p.owner ? "Photo by @" + p.owner : p.title)}">` : ""}
       <div class="share-body">${p.owner ? `<a href="/@${escapeHtml(p.owner)}"><b>@${escapeHtml(p.owner)}</b></a> ` : `<b>${t}</b><br>`}${d}</div>
-    </div>
+    </div>`}
     ${p.body ?? ""}
     <div class="share-actions">
       <a class="hero-cta" href="${escapeHtml(androidOpen)}" id="open-android" hidden>Open in Infotograf</a>
@@ -129,6 +133,7 @@ async function profilePage(username: string): Promise<Response> {
   const index = profile.inSearch === true;
   return html(sharePage({
     path, title, text, image: absolute(profile.avatarUrl), owner: "", index, body,
+    profile: { name, username: profile.username, bio: (profile.bio ?? "").slice(0, 500), avatar: absolute(profile.avatarUrl) },
     jsonLd: index ? {
       "@context": "https://schema.org", "@type": "ProfilePage",
       mainEntity: { "@type": "Person", name, alternateName: `@${profile.username}`, description: profile.bio || undefined, image: absolute(profile.avatarUrl) || undefined },
