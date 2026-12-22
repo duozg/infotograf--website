@@ -22,6 +22,81 @@
       "source": "/verified",
       "destination": "/about",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/login",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/register",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/feed",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/messages",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/messages/:path*",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/explore",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/activity",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/rss",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/upload",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/settings",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/profile",
+      "destination": "/about#get-the-app",
+      "permanent": false
+    },
+    {
+      "source": "/profile/:username",
+      "destination": "/@:username",
+      "permanent": true
+    },
+    {
+      "source": "/post/:id",
+      "destination": "/p/:id",
+      "permanent": true
+    },
+    {
+      "source": "/hashtag/:tag",
+      "destination": "/about",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -80,10 +155,6 @@
     {
       "source": "/whats-new",
       "destination": "/whats-new.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -93,15 +164,6 @@
         {
           "key": "Content-Type",
           "value": "application/json"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -137,6 +199,18 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
         }
       ]
     }

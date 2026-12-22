@@ -1,0 +1,7 @@
+/* /supporters page */
+.supporter-table { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 15px; }
+.supporter-table th, .supporter-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border-primary-light); vertical-align: top; }
+.supporter-table th { font-weight: 600; }
+.content-body details { border-bottom: 1px solid var(--border-primary-light); padding: 12px 0; }
+.content-body summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 480px) { .supporter-table { font-size: 13px; } .supporter-table th, .supporter-table td { padding: 8px 4px; } }
