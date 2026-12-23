@@ -62,6 +62,10 @@
       "destination": "/delete-account.html"
     },
     {
+      "source": "/android",
+      "destination": "/android.html"
+    },
+    {
       "source": "/account-deletion",
       "destination": "/delete-account.html"
     },
