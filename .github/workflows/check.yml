@@ -1,0 +1,25 @@
+# Every push and PR: build the site, check links + CSP rules, and scan for leaked secrets (WEB-PLAN Web 2.5).
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Build
+        run: bash build.sh
+      - name: Cloudflare files match vercel.json
+        run: python3 scripts/cloudflare.py && git diff --exit-code _redirects _headers
+      - name: Check links, CSP rules, titles
+        run: python3 scripts/check-site.py
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

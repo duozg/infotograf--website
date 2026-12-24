@@ -6,7 +6,7 @@ IMAGE = SITE + "/images/showcase/lobby-live-dark.jpg"
 ICONS = ('<link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">\n'
          '  <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">\n'
          '  <link rel="manifest" href="/site.webmanifest">')
-for page in sorted(p for p in glob.glob("*.html") if p != "index.html"):
+for page in sorted(p for p in glob.glob("*.html") if p != "404.html"):  # the 404 page is never indexed
     s = o = open(page).read()
     slug = page[:-5]
     url = f"{SITE}/{slug}"

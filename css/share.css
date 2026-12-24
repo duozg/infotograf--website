@@ -1,0 +1,27 @@
+/* Share pages from middleware.ts: /@user, /p/:id, /h/:id */
+.share { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
+.share-card { background: var(--bg-card-light); border: 1px solid var(--border-primary-light); border-radius: 4px; overflow: hidden; }
+.share-card img { display: block; width: 100%; height: auto; }
+.share-body { padding: 14px 16px; color: var(--text-primary-light); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.share-body a, .share-body b { color: var(--text-link-light); text-decoration: none; }
+.share-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 12px; }
+.share-grid a { display: block; aspect-ratio: 1 / 1; background: var(--border-primary-light); overflow: hidden; }
+.share-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.share-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; text-align: center; }
+.share-actions [hidden] { display: none; }
+.share-actions > a:last-child, .share-note a { color: var(--text-link-light); }
+.share-note { margin: 6px 0 0; color: var(--text-secondary-light); font-size: 13px; line-height: 1.5; }
+.share-card + .share-actions, .share-grid + .share-actions { margin-top: 18px; }
+
+.share-profile { display: flex; gap: 14px; align-items: flex-start; padding: 16px; }
+.share-card .share-avatar { flex: none; display: block; width: 72px; height: 72px; border-radius: 4px; border: 1px solid var(--border-secondary-light); background: var(--border-primary-light); object-fit: cover; }
+.share-name { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--text-primary-light); overflow-wrap: anywhere; }
+.share-handle { margin: 2px 0 0; font-size: 13px; color: var(--text-link-light); }
+.share-bio { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-primary-light); overflow-wrap: anywhere; white-space: pre-line; }
+
+/* Not-found page */
+.notfound { max-width: 480px; margin: 0 auto; padding: 80px 16px; text-align: center; }
+.notfound h1 { font-weight: 200; font-size: 32px; margin: 0 0 12px; color: var(--text-primary-light); }
+.notfound p { color: var(--text-secondary-light); font-size: 15px; line-height: 1.6; }
+.notfound-links { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.notfound-links a:not(.hero-cta) { color: var(--text-link-light); }
