@@ -1,6 +1,8 @@
 // Share pages for infotograf.com (website WEB-PLAN Web 1 + 3): /@user, /p/:id and /h/:id, for people and link
 // previews alike. Public data only: the API hides private accounts' photos and hidden posts from a logged-out
 // viewer (postVisibleTo). Federation is off, so /ap, /nodeinfo and /.well-known proxying are gone (they 404).
+// /events and /events/:id live in events.ts (they use the helpers below).
+import { eventPage, eventsList } from "./events";
 const RAILWAY_BASE = "https://noiscut-api-production.up.railway.app";
 const APP_STORE_ID = "6761331537";
 const GET_APP_URL = "https://infotograf.com/about#get-the-app";
@@ -31,6 +33,7 @@ type Page = {
   invite?: boolean; // a Hangout invite: offer "open your invite" after installing
   jsonLd?: object;
   profile?: { name: string; username: string; bio: string; avatar: string }; // a profile header instead of the photo card
+  noCard?: boolean; // the body brings its own cards (events)
 };
 
 /** One small page: preview tags, a card, "Open in Infotograf" and store buttons. Styles and script are files (CSP). */
@@ -40,7 +43,7 @@ function sharePage(p: Page): string {
   const androidOpen = `intent://infotograf.com${p.path}#Intent;scheme=https;package=com.infotograf.android;S.browser_fallback_url=${encodeURIComponent(GET_APP_URL)};end`;
   const play = PLAY_LIVE
     ? `<a class="hero-cta hero-cta--secondary" href="${escapeHtml(`${PLAY_URL}&referrer=${encodeURIComponent(`link=${p.path}`)}`)}">Get it on Google Play</a>`
-    : `<span class="hero-cta hero-cta--secondary hero-cta--soon" role="note">Google Play: coming soon</span>`;
+    : `<a class="hero-cta hero-cta--secondary" href="/android">Android: join the test</a>`;
   const ld = p.jsonLd ? `<script type="application/ld+json">${JSON.stringify(p.jsonLd).replace(/</g, "\\u003c")}</script>` : "";
   return `<!DOCTYPE html>
 <html lang="en">
@@ -59,13 +62,13 @@ function sharePage(p: Page): string {
   <meta name="theme-color" content="#3b5e8a">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/icons/favicon-32.png">
   <link rel="stylesheet" href="/css/style.css?v=12">
-  <link rel="stylesheet" href="/css/share.css?v=4">
+  <link rel="stylesheet" href="/css/share.css?v=5">
   ${ld}
 </head>
 <body>
   <nav class="nav"><div class="nav-inner"><a href="/about" class="nav-logo">Infotograf</a></div></nav>
   <main class="share">
-    ${p.profile ? `<div class="share-card share-profile">
+    ${p.noCard ? `<h1 class="share-title">${escapeHtml(p.title.replace(/ \| Infotograf$/, ""))}</h1>` : p.profile ? `<div class="share-card share-profile">
       ${p.profile.avatar ? `<img class="share-avatar" src="${escapeHtml(p.profile.avatar)}" alt="" width="72" height="72">` : `<span class="share-avatar"></span>`}
       <div><h1 class="share-name">${escapeHtml(p.profile.name)}</h1><p class="share-handle">@${escapeHtml(p.profile.username)}</p>${p.profile.bio ? `<p class="share-bio">${escapeHtml(p.profile.bio)}</p>` : ""}</div>
     </div>` : `<div class="share-card">
@@ -81,7 +84,7 @@ function sharePage(p: Page): string {
       <a href="/about">What is Infotograf?</a>
     </div>
   </main>
-  <script src="/js/share.js?v=1"></script>
+  <script src="/js/share.js?v=2"></script>
 </body>
 </html>`;
 }
@@ -178,9 +181,19 @@ export default async function middleware(request: Request): Promise<Response | u
     }));
   }
 
+  if (url.pathname === "/events" || url.pathname === "/events/") return eventsList(eventHelpers);
+  const event = url.pathname.match(/^\/events\/([A-Za-z0-9-]{8,64})$/);
+  if (event) return eventPage(event[1], eventHelpers);
+
   return undefined;
 }
 
+const eventHelpers = {
+  escapeHtml, absolute, getJson, html,
+  page: (p: { path: string; title: string; text: string; body: string; index: boolean; jsonLd?: object }) =>
+    sharePage({ ...p, image: "", owner: "", noCard: true }),
+};
+
 export const config = {
-  matcher: ["/@:path*", "/p/:path*", "/h/:path*"],
+  matcher: ["/@:path*", "/p/:path*", "/h/:path*", "/events", "/events/:path*"],
 };

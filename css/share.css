@@ -25,3 +25,12 @@
 .notfound p { color: var(--text-secondary-light); font-size: 15px; line-height: 1.6; }
 .notfound-links { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
 .notfound-links a:not(.hero-cta) { color: var(--text-link-light); }
+
+/* Events (/events, /events/:id) */
+.share-title { margin: 0 0 12px; font-size: 22px; font-weight: 300; color: var(--text-primary-light); }
+.event-list { display: flex; flex-direction: column; gap: 10px; }
+.event-card p { margin: 6px 0 0; }
+.event-when { color: var(--text-primary-light); font-weight: 600; }
+.event-meta { color: var(--text-secondary-light); font-size: 13px; }
+.event-how { margin-top: 14px; }
+.event-how p { margin: 0 0 8px; }

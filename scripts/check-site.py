@@ -6,7 +6,7 @@ import glob, json, os, re, sys
 OUT = "_out"
 v = json.load(open("vercel.json"))
 routes = {r["source"] for r in v.get("rewrites", [])} | {r["source"] for r in v.get("redirects", [])}
-dynamic = re.compile(r"^/(@[A-Za-z0-9._]+|p/[A-Za-z0-9-]+|h/[A-Za-z0-9-]+|guides/[a-z-]+)$")
+dynamic = re.compile(r"^/(@[A-Za-z0-9._]+|p/[A-Za-z0-9-]+|h/[A-Za-z0-9-]+|events(/[A-Za-z0-9-]+)?|guides/[a-z-]+)$")  # share pages + events: middleware.ts
 errors = []
 pages = glob.glob(f"{OUT}/*.html") + glob.glob(f"{OUT}/guides/*.html")
 for page in pages:
