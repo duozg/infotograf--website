@@ -1,0 +1,20 @@
+# Cloudflare Pages redirects, generated from vercel.json by scripts/cloudflare.py. Edit vercel.json, then re-run it.
+/moderation /guidelines 301
+/help /support 301
+/donate /supporters 301
+/verified /about 301
+/ /about 301
+/login /about#get-the-app 302
+/register /about#get-the-app 302
+/feed /about#get-the-app 302
+/messages /about#get-the-app 302
+/messages/* /about#get-the-app 302
+/explore /about#get-the-app 302
+/activity /about#get-the-app 302
+/rss /about#get-the-app 302
+/upload /about#get-the-app 302
+/settings /about#get-the-app 302
+/profile /about#get-the-app 302
+/profile/:username /@:username 301
+/post/:id /p/:id 301
+/hashtag/:tag /about 301

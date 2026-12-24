@@ -28,7 +28,8 @@ def render(md, newest):
     for line in md.splitlines():
         if line.startswith("## "):
             # "Store text (paste as is)" is for App Store Connect, not for the public page.
-            skip = line[3:].strip().lower().startswith("store text")
+            # "Internal" holds ticket numbers and server notes for us, not for the public page.
+            skip = line[3:].strip().lower().startswith(("store text", "internal"))
             if skip and in_list: out.append("      </ul>"); in_list = False
         if skip: continue
         if line.startswith("# "):

@@ -1,23 +1,22 @@
 #!/bin/bash
+# infotograf.com is a static site + middleware.ts (share pages). The old React web app was retired on
+# 22 Dec 2026 (noiscut tasks/WEB-PLAN.md Web 1); its routes redirect in vercel.json.
 set -e
 
 echo "==> Cleaning output directory"
 rm -rf _out
 mkdir -p _out
 
-echo "==> Copying static marketing pages (privacy, terms, support, guidelines)"
+echo "==> Copying the static site"
 cp -r css images js guides .well-known _out/
-for f in about.html guides.html safety.html whats-new.html privacy.html terms.html support.html guidelines.html fediverse.html supporters.html child-safety.html delete-account.html android.html robots.txt sitemap.xml site.webmanifest; do
+for f in about.html guides.html safety.html whats-new.html privacy.html terms.html support.html guidelines.html fediverse.html supporters.html child-safety.html delete-account.html android.html 404.html robots.txt sitemap.xml site.webmanifest; do
   [ -f "$f" ] && cp "$f" _out/
 done
 
-echo "==> Building React SPA"
-cd app
-npm install
-npm run build
-cd ..
-
-echo "==> Copying SPA output to _out/ (SPA serves from root)"
-cp -r app/dist/* _out/
+if [ -n "$CF_PAGES" ]; then
+  echo "==> Cloudflare Pages: redirects, headers and which paths run the share-page function"
+  cp _redirects _headers _out/
+  printf '%s\n' '{"version":1,"include":["/@*","/p/*","/h/*"],"exclude":[]}' > _out/_routes.json
+fi
 
 echo "==> Build complete. Output in _out/"
