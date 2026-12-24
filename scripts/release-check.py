@@ -54,10 +54,13 @@ else:
     print(f"(no notes folder at {notes}; skipped the notes comparison)")
 
 # 3 + 4. Sitemap dates and coverage.
+LIVE_PAGES = {"/events"}
 sitemap = open("sitemap.xml").read()
 entries = re.findall(r"<loc>https://infotograf\.com(/[^<]*)</loc><lastmod>([\d-]+)</lastmod>", sitemap)
 listed = set()
 for path, lastmod in entries:
+    if path in LIVE_PAGES:  # served by middleware.ts, fresh from the API every few minutes
+        continue
     f = path.lstrip("/") + ".html"
     listed.add(f)
     if not os.path.exists(f):
