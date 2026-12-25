@@ -9,7 +9,7 @@ mkdir -p _out
 
 echo "==> Copying the static site"
 cp -r css images js guides .well-known _out/
-for f in about.html guides.html safety.html whats-new.html privacy.html terms.html support.html guidelines.html fediverse.html supporters.html child-safety.html delete-account.html android.html 404.html robots.txt sitemap.xml site.webmanifest; do
+for f in about.html guides.html safety.html whats-new.html privacy.html terms.html support.html guidelines.html fediverse.html supporters.html child-safety.html delete-account.html android.html 404.html robots.txt sitemap.xml site.webmanifest 351f2e875d6fdc2776e2fe27b5713052.txt; do
   [ -f "$f" ] && cp "$f" _out/
 done
 
